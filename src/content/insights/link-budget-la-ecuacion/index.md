@@ -1,13 +1,11 @@
 ---
-title: "LINK BUDGET: LA ECUACIÓN QUE DEFINE TU COBERTURA ANTES DE ENCENDER UN SITIO"
+title: "Link budget: qué es y por qué el uplink define tu cobertura"
 pubDate: 2026-09-09
-description: "Domina el Link Budget para estimar cobertura, pérdidas, ganancias y márgenes antes de desplegar una red LTE o 5G."
+description: "Qué es el link budget en redes LTE y 5G: potencia, ganancias, pérdidas y margen, y por qué la cobertura real la decide el uplink y no el downlink."
 coverImage: "./LinkBudgetLaEcuacion.png"
 imageAlt: "Diagrama técnico de Link Budget para una red celular LTE y 5G mostrando estación base, EIRP, pérdidas de propagación, ganancias de antena, usuario y potencia recibida."
 linkedinUrl: "https://www.linkedin.com/posts/salvador-ibarra-luna_rfengineering-ran-linkbudget-activity-7503474863467212802-pXWA?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAHdUJ4B2MN4INncxmIAgZdmF3VYSr1J55o"
 ---
-
-# LINK BUDGET: LA ECUACIÓN QUE DEFINE TU COBERTURA ANTES DE ENCENDER UN SITIO
 
 Antes de instalar una antena.
 Antes de hacer un drive test.
@@ -46,5 +44,3 @@ Porque antes de optimizar una red...
 primero tenemos que entender si el enlace puede existir.
 
 **La cobertura comienza mucho antes del primer drive test.**
-
-#RFEngineering #RAN #LinkBudget #5G #LTE #RANDesign #Telecom
