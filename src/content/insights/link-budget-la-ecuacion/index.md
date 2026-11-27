@@ -1,7 +1,7 @@
 ---
-title: "Link budget: qué es y por qué el uplink define tu cobertura"
+title: "Link budget 5G NR: cuándo el uplink limita la cobertura"
 pubDate: 2026-09-09
-description: "Qué es el link budget en redes LTE y 5G: potencia, ganancias, pérdidas y margen, y por qué la cobertura real la decide el uplink y no el downlink."
+description: "Cómo se calcula un link budget en 5G NR, downlink y uplink paso a paso, y por qué la cobertura de uplink se compra estrechando la asignación de PRB."
 coverImage: "./LinkBudgetLaEcuacion.png"
 imageAlt: "Diagrama técnico de Link Budget para una red celular LTE y 5G mostrando estación base, EIRP, pérdidas de propagación, ganancias de antena, usuario y potencia recibida."
 linkedinUrl: "https://www.linkedin.com/posts/salvador-ibarra-luna_rfengineering-ran-linkbudget-activity-7503474863467212802-pXWA?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAHdUJ4B2MN4INncxmIAgZdmF3VYSr1J55o"
@@ -51,67 +51,84 @@ primero tenemos que entender si el enlace puede existir.
 | Ganancia de antena | Cuánto se concentra esa energía en una dirección | Suma |
 | Pérdidas de feeder, conectores y jumpers | Lo que se pierde antes de radiar | Resta |
 | Pérdida de propagación | Distancia, frecuencia, obstáculos, penetración | Resta |
-| Margen de desvanecimiento | Variabilidad del canal que no está en la media | Resta |
+| Márgenes | La variabilidad que no está en la media | Resta |
 | Sensibilidad del receptor | Hasta qué señal tan débil se sostiene el servicio | Umbral |
 
-La sensibilidad no es un número arbitrario: sale del ruido térmico del ancho de banda que se usa, más la figura de ruido del receptor, más la relación señal a ruido que exige el esquema de modulación y codificación del borde de celda.
+La sensibilidad no es un número arbitrario: sale del ruido térmico del ancho de banda que se usa, más la figura de ruido del receptor, más la relación señal a ruido que exige el punto de operación elegido.
 
-## Un ejemplo numérico: 5G NR en 3.5 GHz
+## Un ejemplo de ingeniería, no un resultado de planificación
 
-Valores típicos de una macro urbana en banda n78 con una AAU 64T64R y 100 MHz de portadora. El objetivo no son las cifras exactas, que cambian con el fabricante y el entorno, sino la estructura y la asimetría que aparece al final.
+Lo que sigue es un **ejercicio ilustrativo** con valores de referencia de una macro urbana en banda n78, 100 MHz de portadora y una AAU 64T64R. **No es el resultado de planificar una red comercial.** En un proyecto real estos números salen de las hojas de datos del fabricante, de la morfología concreta y de modelos de propagación calibrados. Aquí sirven para enseñar el procedimiento y, sobre todo, una asimetría que se pasa por alto.
 
-**Downlink, de la estación base al usuario**
+**Supuestos declarados, y por qué cada uno es discutible**
+
+- **Potencia agregada de 53 dBm (200 W).** Es la potencia total de la AAU sobre toda la portadora, no la que recibe un usuario. Repartida entre los 273 PRB de 100 MHz con 30 kHz de separación, da una densidad de **28.6 dBm por PRB**.
+- **Ganancia de 25 dBi.** Incluye ya la ganancia de array y el beamforming; no se suma nada por encima. Contraste de cordura: el EIRP total resultante son **77.5 dBm**, que es el orden que se publica para una AAU 64T64R de 200 W.
+- **SINR de −3 dB.** Punto de operación asumido para QPSK con codificación robusta y un objetivo de BLER del 10 %. **No es un umbral universal de cobertura**: cambia con el esquema de modulación y codificación, con el objetivo de calidad y con las condiciones de recepción.
+- **Márgenes.** Sombra 7 dB, cuerpo 3 dB e interferencia 3 dB en downlink y 2 en uplink. El margen de sombra responde a un objetivo estadístico: con una desviación típica de 8 dB, 7 dB equivalen a una fiabilidad en el borde de celda de aproximadamente el 81 %. Subir el objetivo sube el margen y recorta el alcance.
+- **Figuras de ruido** de 7 dB en el terminal y 2.5 dB en la estación base, razonables para FR1.
+
+**Downlink, con una asignación de 20 PRB**
 
 | Concepto | Valor | Cómo sale |
 |---|---|---|
-| Potencia total de transmisión | 53.0 dBm | 200 W |
-| Ganancia de antena, con beamforming | 25.0 dBi | |
+| Potencia agregada de la AAU | 53.0 dBm | 200 W sobre 273 PRB |
+| Densidad por PRB | 28.6 dBm | 53.0 − 10·log₁₀(273) |
+| Potencia en 20 PRB | 41.6 dBm | 28.6 + 10·log₁₀(20) |
+| Ganancia de antena (array y beamforming incluidos) | 25.0 dBi | |
 | Pérdidas de feeder y jumpers | 0.5 dB | AAU integrada |
-| **EIRP** | **77.5 dBm** | 53.0 + 25.0 − 0.5 |
-| Ruido térmico en 100 MHz | −94.0 dBm | −174 + 10·log₁₀(100·10⁶) |
-| Figura de ruido del UE | 7.0 dB | |
-| Piso de ruido en el UE | −87.0 dBm | −94.0 + 7.0 |
-| SINR requerida en borde de celda | −3.0 dB | QPSK, codificación robusta |
-| **Potencia recibida necesaria** | **−90.0 dBm** | −87.0 + (−3.0) |
-| Márgenes: sombra 7 + cuerpo 3 + interferencia 3 | 13.0 dB | |
-| **Pérdida de trayecto máxima admisible** | **154.5 dB** | 77.5 + 90.0 − 13.0 |
+| **EIRP en esos 20 PRB** | **66.1 dBm** | 41.6 + 25.0 − 0.5 |
+| Ruido térmico en 7.2 MHz | -105.4 dBm | −174 + 10·log₁₀(7.2·10⁶) |
+| Piso de ruido en el terminal | -98.4 dBm | ruido + 7.0 dB de figura de ruido |
+| **Potencia recibida necesaria** | **-101.4 dBm** | piso + (-3.0) |
+| Márgenes | 13.0 dB | 7 + 3 + 3 |
+| **Pérdida de trayecto máxima admisible** | **154.6 dB** | |
 
-**Uplink, del usuario a la estación base**
+**Uplink, con la misma asignación de 20 PRB**
 
 | Concepto | Valor | Cómo sale |
 |---|---|---|
-| Potencia de transmisión del UE | 23.0 dBm | clase de potencia 3 |
-| Ganancia de antena del UE | 0.0 dBi | |
-| Ancho de banda asignado | 7.2 MHz | 20 PRB × 12 subportadoras × 30 kHz |
-| Ruido térmico en 7.2 MHz | −105.4 dBm | −174 + 10·log₁₀(7.2·10⁶) |
-| Figura de ruido de la estación base | 2.5 dB | |
-| Piso de ruido en la estación base | −102.9 dBm | −105.4 + 2.5 |
-| SINR requerida | −3.0 dB | |
-| **Potencia recibida necesaria** | **−105.9 dBm** | −102.9 + (−3.0) |
+| Potencia del terminal | 23.0 dBm | clase de potencia 3, **potencia total fija** |
+| Ganancia de antena del terminal | 0.0 dBi | |
+| Ruido térmico en 7.2 MHz | -105.4 dBm | mismo ancho que el downlink |
+| Piso de ruido en la estación base | -102.9 dBm | ruido + 2.5 dB de figura de ruido |
+| **Potencia recibida necesaria** | **-105.9 dBm** | piso + (-3.0) |
 | Ganancia de antena en recepción | 25.0 dBi | |
-| Márgenes: sombra 7 + cuerpo 3 + interferencia 2 | 12.0 dB | |
-| **Pérdida de trayecto máxima admisible** | **141.9 dB** | 23.0 + 25.0 + 105.9 − 12.0 |
+| Márgenes | 12.0 dB | 7 + 3 + 2 |
+| **Pérdida de trayecto máxima admisible** | **141.9 dB** | |
 
-## El resultado: 12.6 dB que no se ven en el mapa de cobertura
+Con esta asignación el uplink admite **12.6 dB menos** de pérdida de trayecto que el downlink. Pero ese número no es una propiedad de la red: es una propiedad de la asignación.
 
-El downlink admite 154.5 dB de pérdida de trayecto y el uplink solo 141.9. La diferencia es de **12.6 dB**, y toda a favor del downlink.
+## La brecha no es un número, es una función del ancho asignado
 
-Esos 12.6 dB no son un detalle de hoja de cálculo. Traducidos a distancia, con un exponente de propagación de 3.5 típico de entorno urbano, el downlink alcanza **2.3 veces más lejos** que el uplink, lo que equivale a unas **5.2 veces más área**. Con exponente 3.0 la distancia sube a 2.6 veces y con 4.0 baja a 2.1.
+| PRB asignados | Ancho | MAPL downlink | MAPL uplink | Brecha | Alcance relativo del DL |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 1.4 MHz | 154.6 dB | 148.9 dB | **5.7 dB** | 1.5× |
+| 20 | 7.2 MHz | 154.6 dB | 141.9 dB | **12.6 dB** | 2.3× |
+| 50 | 18.0 MHz | 154.6 dB | 137.9 dB | **16.6 dB** | 3.0× |
+| 100 | 36.0 MHz | 154.6 dB | 134.9 dB | **19.6 dB** | 3.6× |
+| 273 | 98.3 MHz | 154.6 dB | 130.6 dB | **24.0 dB** | 4.8× |
 
-Dicho de otro modo: el usuario sigue viendo barras de señal en el teléfono mucho después de que la estación base ha dejado de escucharlo. La cobertura útil terminó antes, y el mapa de downlink no lo muestra.
+Dos lecturas, y la segunda es la que importa.
 
-La causa principal está a la vista en las dos tablas. El UE transmite con 23 dBm contra los 53 de la estación base, y además concentra su potencia en una fracción del ancho de banda. Esa segunda parte juega a su favor en el ruido, porque menos ancho de banda es menos ruido térmico, pero no alcanza a compensar los 30 dB de diferencia en potencia.
+**El downlink no se mueve.** 154.6 dB con 4 PRB y 154.6 dB con los 273. La potencia de la estación base se reparte entre los PRB, así que al estrechar la asignación bajan por igual la señal y el ruido térmico, y el efecto se cancela. El alcance de downlink es, a efectos prácticos, independiente del ancho que se asigne.
+
+**El uplink sí se mueve, y mucho:** de 130.6 a 148.9 dB. La razón es que los 23 dBm del terminal son potencia *total* y no se reparten: al concentrarlos en menos PRB sube la densidad espectral de la señal mientras el ruido baja con el ancho. Esos 18.3 dB de diferencia entre los dos extremos no los da ningún equipo nuevo, los da el planificador al decidir cuánto ancho asigna en el borde.
+
+De ahí la conclusión práctica: **la cobertura de uplink se compra estrechando la asignación**, y se paga en velocidad. No es una limitación que se resuelva, es un intercambio que se administra.
+
+La columna de alcance relativo traduce la brecha a distancia con un exponente de propagación de 3.5, típico de entorno urbano. Es una aproximación para dar escala, **no un sustituto de los modelos de propagación de 3GPP TR 38.901** que se usan en planificación de NR: con exponente 3.0 las distancias salen mayores y con 4.0, menores.
 
 ## Qué se hace cuando el uplink limita
 
-- **Reducir los PRB asignados en el borde.** Menos ancho de banda baja el piso de ruido y sube la pérdida admisible, a costa de velocidad. Es cambiar throughput por cobertura.
+- **Estrechar la asignación en el borde.** Es la palanca de la tabla anterior: menos PRB, más alcance, menos velocidad.
 - **Repetición y agregación de slots.** Enviar la misma información varias veces acumula energía en recepción.
 - **Uplink suplementario en banda baja.** Mover el uplink a una portadora de menor frecuencia, donde la propagación perdona más, manteniendo el downlink en la banda alta.
-- **Mejorar la recepción en el sitio.** Más ramas de recepción y mejor figura de ruido actúan directamente sobre el término que más pesa.
-- **Diseñar con el uplink como referencia.** Si el radio de celda se fija con el downlink, el borde se diseña sobre una cobertura que no existe en la práctica.
+- **Mejorar la recepción en el sitio.** Más ramas de recepción y mejor figura de ruido actúan sobre el término que más pesa del lado de la estación base.
+- **Fijar el radio de celda con el uplink.** Si se dimensiona con el downlink, el borde se diseña sobre una cobertura que el enlace de retorno no sostiene.
 
-## Qué se asumió aquí
+## Qué no demuestra este ejercicio
 
-Las cifras son valores de referencia de una macro urbana en n78, no medidas de una red concreta. Cambian con el fabricante, la configuración de la AAU, la carga, la altura de antena y el entorno de propagación. Lo que no cambia es el procedimiento: calcular las dos direcciones por separado, con el ancho de banda real de cada una, y quedarse con la más restrictiva.
+No demuestra que el uplink limite siempre, ni por cuánto. Demuestra que **la pregunta está mal planteada si no dice con qué asignación**, y que las dos direcciones hay que calcularlas por separado, cada una con su ancho real y su propia sensibilidad, para quedarse con la más restrictiva. Cambia la clase de potencia del terminal, la figura de ruido del receptor, el objetivo de BLER o el margen de sombra, y la tabla se mueve entera.
 
 **La cobertura comienza mucho antes del primer drive test.**
