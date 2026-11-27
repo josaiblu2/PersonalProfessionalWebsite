@@ -18,6 +18,8 @@ La intencion detras de `link budget` es obtener una calculadora o una definicion
 ## Target KPI
 Clics organicos de `/insights/link-budget-la-ecuacion/` en Search Console para la consulta `link budget`. Linea base: **0 clics sobre 327 impresiones en 28 dias**. Secundario: CTR de la pagina y si Google conserva el titulo propuesto o lo reescribe.
 
+**Confusion de efectos, declarada.** En la version original este experimento cambiaba solo el fragmento de busqueda. Al adelantar tambien la ampliacion de contenido (punto 5), dos cambios viajan juntos y comparten KPI a medio plazo. Se asumen a proposito, con esta regla de lectura: el CTR de las primeras una o dos semanas es atribuible sobre todo al fragmento, porque el contenido no cambia lo que se ve en el resultado de busqueda; cualquier movimiento posterior de **posicion** o de impresiones puede venir del contenido, y no debe atribuirse al titulo. Separarlos habria costado un deploy adicional y habria dejado cuatro semanas mas de demanda sin aprovechar; Salvador eligio adelantar ambos el 2026-11-27.
+
 ## Guardrail KPI
 - Posicion media de la pagina para `link budget`: no debe empeorar de forma sostenida (un cambio de titulo puede mover el posicionamiento, no solo el CTR).
 - Impresiones totales de la pagina: no deben caer.
@@ -32,6 +34,7 @@ Cuatro cambios en `src/content/insights/link-budget-la-ecuacion/index.md`, todos
 2. `description`: 146 caracteres, nombra LTE y 5G y el mismo diferenciador.
 3. Se retira el H1 duplicado del cuerpo (la plantilla ya pinta el titulo como H1): la pagina pasa de 2 H1 a 1, lo que adelanta para esta pagina una parte del hallazgo S-4.
 4. Se retira la linea de hashtags de LinkedIn, que no pinta nada en una pagina del sitio.
+5. **Ampliacion de contenido (iniciativa I-10, adelantada el 2026-11-27):** la pagina pasa de 496 a 1,428 palabras, con 5 subtitulos H2 y 3 tablas. Se anade un ejemplo numerico completo de 5G NR en n78 con 100 MHz: presupuesto de downlink (EIRP 77.5 dBm, MAPL 154.5 dB), presupuesto de uplink con 20 PRB de 30 kHz (MAPL 141.9 dB), la diferencia de **12.6 dB** y su traduccion a distancia (2.3 veces mas lejos el downlink con exponente 3.5, unas 5.2 veces mas area), una seccion de que hacer cuando el uplink limita y una de supuestos declarados. Cada fila de las dos tablas lleva la columna de como sale el numero, para que la aritmetica sea verificable por el lector.
 
 **Limitacion declarada:** la plantilla anade " | Salvador Ibarra" al titulo, asi que el titulo efectivo son 77 caracteres y Google cortara el sufijo de marca. Es lo normal y aceptable: los 59 caracteres utiles quedan completos antes del corte.
 
@@ -49,7 +52,7 @@ Adelanto de I-10 autorizado por Salvador el 2026-11-27 ("puedes proceder si eso 
 
 ## Decision criteria
 - **KEEP:** al menos 1 clic en la ventana sin que la posicion media empeore mas de 2 puestos.
-- **ITERATE:** cero clics a las 4 semanas con las impresiones sostenidas; entonces el problema no es el fragmento sino que la pagina no sirve la intencion, y toca la ampliacion de contenido (ver Learning).
+- **ITERATE:** cero clics a las 4 semanas con las impresiones sostenidas. Con la ampliacion ya incluida, ese resultado dejaria de apuntar al contenido y apuntaria a la propia consulta: `link budget` tendria una intencion de herramienta tan dominante que un articulo no la satisface, y la via seria competir por consultas de cola mas larga en vez de por el termino raiz.
 - **REVERT:** la posicion media cae de forma sostenida por debajo de la primera pagina, o las impresiones se desploman.
 
 ## Cost in Netlify deploys
@@ -65,4 +68,9 @@ Pendiente.
 Pendiente.
 
 ## Learning
-**Anotado de antemano, porque condiciona la lectura del resultado:** este experimento solo corrige el escaparate. La pagina sigue siendo un texto conceptual de 496 palabras sin un solo numero, compitiendo en una primera pagina llena de calculadoras. Si el fragmento trae clics, es probable que reboten. La correccion de fondo es la iniciativa I-10 del plan: ampliar la pagina con un ejemplo numerico paso a paso y una tabla de valores tipicos, que es justo lo que el SERP esta pidiendo y lo que una calculadora no explica. EXP-021 mide el escaparate; I-10 arregla la tienda.
+**Anotado de antemano, porque condiciona la lectura del resultado.** El diagnostico llego en tres pasos y cada uno cambio la conclusion del anterior, lo cual vale la pena recordar antes de actuar sobre una cifra agregada:
+1. "327 impresiones y 0 clics en posicion 7.4" sugeria un problema de posicionamiento. No lo era.
+2. El reparto por pais (Argentina, Espana, Venezuela, Ecuador, Peru, Bolivia, Colombia, Mexico) descarto el desajuste de idioma que parecia obvio al ver una consulta en ingles cayendo en una pagina en espanol: quien busca `link budget` en esos paises usa el termino tecnico en ingles con normalidad.
+3. Mirar el SERP real cambio el diagnostico otra vez: la pagina sale en **posicion 3**, mejor que la media, y compite contra cuatro calculadoras, MathWorks y Wikipedia. La intencion de la consulta es herramienta o definicion, y la pagina no ofrecia ninguna de las dos.
+
+Sin el tercer paso, el arreglo habria sido solo cosmetico. La leccion operativa: ante un CTR anomalo, abrir el SERP antes de reescribir nada, porque la cifra agregada no dice contra quien se compite ni que espera encontrar el que busca.
