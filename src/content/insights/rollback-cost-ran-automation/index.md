@@ -4,6 +4,7 @@ pubDate: 2026-11-30
 description: "Break down what a rollback really costs in RAN automation: the five cost components, the state that never reverts and a worked exposure time example."
 coverImage: "./rollback-cost-ran-automation.jpg"
 imageAlt: "Illuminated reverse path curving back from a current setting to a dimmed previous one on a dark RAN console, with a suspended rollback module above it, an hourglass marking the elapsed exposure time and a 5G antenna array behind, illustrating the cost of rollback in RAN automation"
+linkedinUrl: "https://lnkd.in/p/ecX7uxJf"
 ---
 
 Every automation design review reaches the same reassuring moment. Someone asks what happens if the change makes things worse, someone else answers that there is rollback, and the question gets ticked.
