@@ -1,0 +1,20 @@
+# Normalizacion de fin de linea (v1.33, propuesta (f) aprobada el 2026-11-30).
+# Motivo: la carpeta la escriben dos clientes de git con reglas distintas (el de
+# Windows con core.autocrlf, y el shell Linux del agente sin esa opcion), asi que
+# el fin de linea de un archivo dependia de quien lo hubiera tocado por ultimo.
+# Un cambio de una linea llego a commitearse como 92 inserciones y 91 borrados.
+# Con esto la regla vive en el repositorio y no en cada maquina.
+
+* text=auto eol=lf
+
+# Binarios declarados de forma explicita, para no depender de la deteccion
+# automatica en imagenes y fuentes.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.woff binary
+*.woff2 binary
