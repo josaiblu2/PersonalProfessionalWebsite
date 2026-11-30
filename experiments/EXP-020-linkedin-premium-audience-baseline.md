@@ -122,3 +122,13 @@ Guardar los datos antes del vencimiento: el panel desaparece con la suscripcion.
 ## Approval status
 Snapshot solicitado y aprobado explicitamente por Salvador el 2026-11-23
 ("genera y guarda esa informacion que es valiosa como un snapshot").
+
+## Decision sobre la suscripcion (2026-11-27)
+
+**Salvador no mantendra LinkedIn Premium.** Aprovecha el periodo actual, que es gratuito y vence hacia el 2026-12-19/20. Esto convierte el experimento en una **ventana cerrada con fecha**: los datos de visitas al perfil a 90 dias, composicion de audiencia e impresiones de publicacion dejan de ser accesibles al vencer, y no se podran reconstruir despues.
+
+**Consecuencias operativas, con fecha:**
+1. **Captura de cierre antes del 2026-12-18.** Hay que tomar el mismo snapshot que el del 2026-11-23 (visitas al perfil a 90 dias, numero de reclutadores, composicion de los visitantes visibles e impresiones de publicacion) para poder comparar inicio y fin de la ventana. Se puede hacer desde el navegador integrado, donde la sesion de LinkedIn de Salvador esta activa. **No dejarlo para el 19:** si la suscripcion vence ese dia, el dato se pierde.
+2. **La campana de invitaciones estrategicas depende de la misma ventana.** Con Premium las notas de invitacion son ilimitadas y admiten 300 caracteres; al vencer, esa facilidad desaparece. Las invitaciones con nota que Salvador quiera enviar deben salir antes del 2026-12-19.
+
+La ventana util del experimento queda entonces del **2026-11-23 al 2026-12-18**, no abierta: el periodo de medicion y el criterio de decision se leen contra esas fechas.
