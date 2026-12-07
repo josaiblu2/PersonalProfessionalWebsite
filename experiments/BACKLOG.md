@@ -543,11 +543,11 @@ Pueden combinarse (p. ej. 1a en escritorio + 2 en casa). Pregunta abierta para l
 
 **Observation:** El atributo `lang` del HTML es siempre espanol. Ningun post es traduccion de otro, por lo que `hreflang` no aplica.
 
-**Evidence:** HTML generado; clasificacion de idioma de los 159 posts.
+**Evidence:** HTML generado; clasificacion de idioma de los 159 posts. **Reconfirmado el 2026-12-07** en el Deploy Preview #25: las cuatro piezas nuevas del lote 3, tres de ellas en ingles, salen con `lang="es"`, igual que los posts antiguos. El atributo esta escrito a mano en `src/layouts/MainLayout.astro` (linea 40), asi que entra en el defecto toda pagina nueva sin excepcion.
 
 **Impact:** Medio-bajo.
 
-**Recommendation:** `lang` por post resuelto en la plantilla, sin editar los archivos. Combinar con la correccion de BL-016 en el mismo cambio de render.
+**Recommendation:** `lang` por post resuelto en la plantilla, sin editar los archivos. Combinar con la correccion de BL-016 en el mismo cambio de render. **Y con BL-031**, que es el otro defecto de idioma del mismo render y se arregla en la misma pasada.
 
 **Priority:** Media.
 
@@ -645,3 +645,23 @@ El cuerpo del activo citable ya acredita la trayectoria con detalle operativo ve
 **Risk:** Bajo (contenido). Ninguna correccion cambia una afirmacion profesional a la baja respecto de la realidad; la acerca a ella.
 
 **Reusability:** Alta. El patron de una sola fuente de verdad para afirmaciones profesionales sirve para cualquier dato repetido en el sitio.
+
+
+## BL-031 -- Los dos enlaces de retorno de un post estan en idiomas distintos [PROPUESTO]
+
+**Status:** Propuesto. Correccion de plantilla, sin tocar el contenido de ningun post.
+**Registrado:** 2026-12-07 (validacion del Deploy Preview #25, lote 3)
+
+**Observation:** Cada post muestra dos enlaces de vuelta al listado y cada uno esta en un idioma fijo y distinto: el de arriba dice "Back to Insights" y el del pie "Volver a Insights". No depende del idioma del post, asi que **siempre uno de los dos esta en el idioma equivocado**: en un post en ingles desentona el del pie, y en uno en espanol el de la cabecera.
+
+**Evidence:** `src/pages/insights/[slug].astro`, lineas 77 y 168, las dos cadenas escritas a mano. Comprobado el 2026-12-07 sobre el Deploy Preview #25 en siete paginas, cuatro nuevas y tres anteriores (`blast-radius-ran-automation`, `rollback-cost-ran-automation`, `closed-loop-readiness-scorecard`): las siete devuelven el mismo par mezclado. Es un defecto preexistente, ya en produccion, no introducido por el lote 3.
+
+**Impact:** Bajo en busqueda, **medio en la percepcion de cuidado editorial** de un visitante profesional, que es justo el lector que el sitio quiere. Un post en ingles que remata con una etiqueta en espanol se lee como descuido, no como bilinguismo.
+
+**Recommendation:** Resolver las dos cadenas desde la misma fuente que decida el idioma del post. Es el mismo dato que necesita BL-026 para el atributo `lang`, y vive en el mismo render, asi que **las dos entradas deben viajar juntas**: una vez que la plantilla sepa el idioma de la pieza, las dos correcciones son de una linea cada una. Hacerlas por separado significa resolver dos veces el mismo problema de fondo.
+
+**Priority:** Baja por si sola; **media si se arrastra con BL-026**, que ya esta en media.
+
+**Risk:** Bajo. Cambio de plantilla sin efecto en URLs, datos estructurados ni contenido.
+
+**Reusability:** Alta. El mecanismo que fije el idioma por pieza sirve para cualquier cadena de interfaz que el sitio tenga que decir en los dos idiomas.
