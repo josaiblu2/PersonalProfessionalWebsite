@@ -4,6 +4,7 @@ pubDate: 2026-11-30
 description: "Design conflict arbitration for closed loop RAN automation with precedence rules, O-RAN conflict types and a five pair arbitration matrix."
 coverImage: "./closed-loop-conflict-arbitration.jpg"
 imageAlt: "Two robotic actuator arms converging on a single illuminated parameter dial beneath a raised arbiter module that grants access to one of them, cinematic deep blue and teal telecom scene illustrating conflict arbitration in closed loop automation"
+linkedinUrl: "https://lnkd.in/p/gJbFNhhK"
 ---
 
 Most autonomy material describes a single loop: it observes, decides, acts and verifies. A production network does not run one loop. It runs mobility optimization, load balancing, energy saving, coverage shaping, neighbor management and, increasingly, rApps and agents with objectives of their own. They coexist, and they write to an overlapping set of parameters.

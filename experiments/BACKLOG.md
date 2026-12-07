@@ -463,7 +463,7 @@ Pueden combinarse (p. ej. 1a en escritorio + 2 en casa). Pregunta abierta para l
 
 **Impact:** Bajo-medio en busqueda, medio en credibilidad ante un visitante profesional.
 
-**Recommendation:** Un solo lote de mantenimiento, sin cambiar el sentido de ningun texto ni afirmaciones profesionales. Las comprobaciones (descripcion duplicada, idioma, encabezados mal formados) se pueden automatizar en el Quality Gate. Decision aparte: unificar la cifra de anos de experiencia entre posts.
+**Recommendation:** Un solo lote de mantenimiento, sin cambiar el sentido de ningun texto ni afirmaciones profesionales. Las comprobaciones (descripcion duplicada, idioma, encabezados mal formados) se pueden automatizar en el Quality Gate. Decision aparte: unificar la cifra de anos de experiencia entre posts. **RESUELTA el 2026-12-06: ver BL-030**, que fija el estandar y se lleva el retrofit de los dos posts afectados.
 
 **Priority:** Media.
 
@@ -543,11 +543,11 @@ Pueden combinarse (p. ej. 1a en escritorio + 2 en casa). Pregunta abierta para l
 
 **Observation:** El atributo `lang` del HTML es siempre espanol. Ningun post es traduccion de otro, por lo que `hreflang` no aplica.
 
-**Evidence:** HTML generado; clasificacion de idioma de los 159 posts.
+**Evidence:** HTML generado; clasificacion de idioma de los 159 posts. **Reconfirmado el 2026-12-07** en el Deploy Preview #25: las cuatro piezas nuevas del lote 3, tres de ellas en ingles, salen con `lang="es"`, igual que los posts antiguos. El atributo esta escrito a mano en `src/layouts/MainLayout.astro` (linea 40), asi que entra en el defecto toda pagina nueva sin excepcion.
 
 **Impact:** Medio-bajo.
 
-**Recommendation:** `lang` por post resuelto en la plantilla, sin editar los archivos. Combinar con la correccion de BL-016 en el mismo cambio de render.
+**Recommendation:** `lang` por post resuelto en la plantilla, sin editar los archivos. Combinar con la correccion de BL-016 en el mismo cambio de render. **Y con BL-031**, que es el otro defecto de idioma del mismo render y se arregla en la misma pasada.
 
 **Priority:** Media.
 
@@ -617,3 +617,51 @@ Pueden combinarse (p. ej. 1a en escritorio + 2 en casa). Pregunta abierta para l
 **Risk:** Medio (redirecciones).
 
 **Reusability:** Alta.
+
+
+## BL-030 -- Estandar de la cifra de anos de experiencia [DECIDIDO, retrofit PROPUESTO]
+
+**Status:** El estandar queda **DECIDIDO y vigente** desde el 2026-12-06 para todo contenido nuevo. El retrofit de los dos posts afectados queda propuesto, de baja prioridad.
+**Registrado:** 2026-12-06 (sesion en vivo con Salvador; se desprende de BL-022 y del pendiente 9 de la v1.36)
+
+**Observation:** La afirmacion de anos de experiencia estaba escrita a mano en 11 lugares, con tres formas distintas: "over / more than two decades" en 8 (bloque de autor `PostAuthorBlock.astro`, schema del homepage `index.astro` y 6 posts en ingles), "mas de 25 anos" en 2 posts en espanol (`errores-mas-caros`, `los-3-errores`) y "mas de dos decadas" en 1 (`buen-consultor`).
+
+**Evidence:** Busqueda en `src/` del 2026-12-06. Trayectoria aclarada por Salvador el mismo dia: **telecomunicaciones desde 2000**, y wireless desde esa fecha contando enlaces de microondas punto a punto; **RAN / RF de manera formal desde 2005-2006**. De ahi, dos lecturas validas: ~26 anos en telecomunicaciones y ~20-21 anos en RAN/RF.
+
+**Impact:** Medio en credibilidad. El defecto de los dos posts en espanol no es solo de consistencia: su propio alcance declarado es "optimizacion de redes moviles" y "diseno y optimizacion de redes moviles", es decir RAN/RF, donde la cifra real es ~20-21 anos. **"Mas de 25 anos" sobreafirma dentro de su propio alcance**, y no solo discrepa del resto del sitio.
+
+**Decision (estandar vigente):** Usar **"more than two decades" / "mas de dos decadas"** en todo contenido nuevo, bloque de autor, schema y biografias, incluido el activo citable, que ya la usa y no requiere cambio. Tres razones:
+1. **Es la unica forma verdadera bajo las dos lecturas**, la de telecomunicaciones y la de RAN/RF. Cualquier cifra concreta es exacta solo en una de las dos y sobreafirma en la otra.
+2. **Cero mantenimiento.** Una cifra exacta obliga a actualizarla cada ano en todos los lugares donde aparece; esta no caduca.
+3. **Limita la inferencia de edad** mientras la busqueda de posicion sigue activa, consideracion que Salvador puso explicitamente sobre la mesa. Un ano de inicio o una cifra alta permiten aproximarla.
+El cuerpo del activo citable ya acredita la trayectoria con detalle operativo verificable (la plataforma de 2014 a 2024, cinco vendors), que pesa mas que una cifra en una linea de biografia.
+
+**Recommendation (retrofit, baja prioridad):** Cambiar "mas de 25 anos" por "mas de dos decadas" en `errores-mas-caros` y `los-3-errores`. Dos ediciones de prosa, sin tocar el sentido del texto. Salvador decidio el 2026-12-06 **no corregirlos ahora**: el estandar aplica de hoy en adelante y el retrofit espera a un lote de contenido con holgura. Viaja con BL-022 cuando ese lote se arme.
+
+**Mejora relacionada, aparte del retrofit:** la frase vive escrita a mano en 11 archivos, y por eso se desincronizo. Vale la pena extraer la de los elementos estructurales (`PostAuthorBlock.astro` y el schema de `index.astro`) a una constante unica y referenciarla, para que una decision futura de este tipo se aplique en un solo lugar. La prosa de los posts seguira embebida por naturaleza.
+
+**Priority:** Baja para el retrofit. El estandar ya rige y no requiere deploy.
+
+**Risk:** Bajo (contenido). Ninguna correccion cambia una afirmacion profesional a la baja respecto de la realidad; la acerca a ella.
+
+**Reusability:** Alta. El patron de una sola fuente de verdad para afirmaciones profesionales sirve para cualquier dato repetido en el sitio.
+
+
+## BL-031 -- Los dos enlaces de retorno de un post estan en idiomas distintos [PROPUESTO]
+
+**Status:** Propuesto. Correccion de plantilla, sin tocar el contenido de ningun post.
+**Registrado:** 2026-12-07 (validacion del Deploy Preview #25, lote 3)
+
+**Observation:** Cada post muestra dos enlaces de vuelta al listado y cada uno esta en un idioma fijo y distinto: el de arriba dice "Back to Insights" y el del pie "Volver a Insights". No depende del idioma del post, asi que **siempre uno de los dos esta en el idioma equivocado**: en un post en ingles desentona el del pie, y en uno en espanol el de la cabecera.
+
+**Evidence:** `src/pages/insights/[slug].astro`, lineas 77 y 168, las dos cadenas escritas a mano. Comprobado el 2026-12-07 sobre el Deploy Preview #25 en siete paginas, cuatro nuevas y tres anteriores (`blast-radius-ran-automation`, `rollback-cost-ran-automation`, `closed-loop-readiness-scorecard`): las siete devuelven el mismo par mezclado. Es un defecto preexistente, ya en produccion, no introducido por el lote 3.
+
+**Impact:** Bajo en busqueda, **medio en la percepcion de cuidado editorial** de un visitante profesional, que es justo el lector que el sitio quiere. Un post en ingles que remata con una etiqueta en espanol se lee como descuido, no como bilinguismo.
+
+**Recommendation:** Resolver las dos cadenas desde la misma fuente que decida el idioma del post. Es el mismo dato que necesita BL-026 para el atributo `lang`, y vive en el mismo render, asi que **las dos entradas deben viajar juntas**: una vez que la plantilla sepa el idioma de la pieza, las dos correcciones son de una linea cada una. Hacerlas por separado significa resolver dos veces el mismo problema de fondo.
+
+**Priority:** Baja por si sola; **media si se arrastra con BL-026**, que ya esta en media.
+
+**Risk:** Bajo. Cambio de plantilla sin efecto en URLs, datos estructurados ni contenido.
+
+**Reusability:** Alta. El mecanismo que fije el idioma por pieza sirve para cualquier cadena de interfaz que el sitio tenga que decir en los dos idiomas.

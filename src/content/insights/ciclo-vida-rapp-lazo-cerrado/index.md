@@ -4,6 +4,7 @@ pubDate: 2026-11-30
 description: "Recorre el ciclo de vida de un rApp en siete etapas, con el criterio de entrada, el artefacto que entrega cada una y quién la firma."
 coverImage: "./ciclo-vida-rapp-lazo-cerrado.jpg"
 imageAlt: "Ilustración cinematográfica de una línea de siete bloques luminosos que avanza hacia un lazo cerrado sobre un nodo 5G, con el rótulo RAPP LIFECYCLE en la parte superior"
+linkedinUrl: "https://lnkd.in/p/g4_jsTfT"
 ---
 
 La mayor parte del material sobre rApps describe el destino: una función que observa la red, decide y actúa sin intervención humana. El camino para llegar ahí se trata como un detalle de implementación, y es justo donde se consumen los trimestres.
