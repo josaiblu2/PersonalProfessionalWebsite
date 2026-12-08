@@ -1,6 +1,6 @@
 ---
 title: "The SON-to-rApp Conflict Matrix and a Closed-Loop Guardrail Checklist"
-pubDate: 2026-12-09
+pubDate: 2026-12-08
 description: "Two closed loops want the same cell. This conflict matrix maps SON and rApp collisions to 3GPP and O-RAN terms, with a 16-point checklist for live networks."
 coverImage: "./ran-automation-conflict-matrix.jpg"
 imageAlt: "RF coverage prediction plot in dark blue and teal: one sector lobe highlighted as contested, a solid path applying a CCO tilt and power change, a dashed path from MRO blocked at the edge of the locked influence zone"
