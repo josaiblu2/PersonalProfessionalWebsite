@@ -140,4 +140,6 @@ In 5G, the most important latency is often not in the radio link.
 It’s in the organization.
 And automation maturity is how you reduce it.
 
+*(Maturity meets its hardest test when two loops reach for the same cell. The collisions, their names in 3GPP and O-RAN, and a 16-point guardrail checklist are in [The SON-to-rApp Conflict Matrix and a Closed-Loop Guardrail Checklist](/insights/ran-automation-conflict-matrix/).)*
+
 #5G #NetworkAutomation #SON #SMO #RIC #RAN #TelecomStrategy #AIinTelecom #DigitalTransformation #TelecomLeadership
