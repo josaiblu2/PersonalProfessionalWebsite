@@ -52,4 +52,6 @@ The downstream artifacts of automation governance all depend on this list being 
 
 There is also a practical reason that has nothing to do with architecture. An inventory with these twelve fields is the artifact an operator can hand to a new engineer, an auditor or a vendor and have them understand the network's automated behaviour in an afternoon. Very few organisations have that document, and the ones that build it usually find the first three or four surprises in the first week of looking.
 
+Once the loops are listed, the next question the inventory raises is which of them collide. [The SON-to-rApp Conflict Matrix](/insights/ran-automation-conflict-matrix/) maps the known collisions to their names in 3GPP and O-RAN, with the minimum guardrail for each and a checklist to run before a loop acts.
+
 Building or auditing an automation inventory for a multivendor RAN? [Let's talk](/#contact).

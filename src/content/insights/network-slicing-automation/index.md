@@ -20,4 +20,6 @@ Without closed-loop automation, Network Slicing is just a manual configuration n
 
 *(Getting the automation right is only half the equation -- for the commercial and pricing side of making slicing a viable business, see [Network Slicing Will Fail -- Unless We Change The Commercial Model](/insights/networkslicing/).)*
 
+*(And when two automations do want the same cell at the same time, that collision already has a name in both 3GPP and O-RAN. The map is in [The SON-to-rApp Conflict Matrix and a Closed-Loop Guardrail Checklist](/insights/ran-automation-conflict-matrix/).)*
+
 #5G #NetworkSlicing #Automation #SON #SMO #ORAN #TelecomInnovation #NetworkOptimization

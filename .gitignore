@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # documentos de gobernanza locales del proyecto AI Closed-Loop (fuera de git a proposito: repo publico)
 /AI-Closed-Loop-Website-Optimization/
+
+# copias que la app de escritorio deja al enviar archivos al chat (duplican activo-citable-lanzamiento/)
+/Claude outputs/

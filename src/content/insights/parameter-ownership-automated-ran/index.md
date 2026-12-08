@@ -57,4 +57,6 @@ Ownership also sets the boundary for AI in the RAN. An agent that recommends act
 
 Pick the twenty parameter classes that drive most of your optimization activity. Fill the four columns for each one, honestly, describing what happens today rather than what the design document says. The rows that cannot be filled are the actual finding: those are the parameters where your network has no owner, and they are where the next unexplained KPI movement is going to come from.
 
+Ownership answers who may write. It does not answer what happens when two legitimate owners both act on the same cell in the same window: that is arbitration. The collisions it has to resolve, and the checks that belong before a revert, are in [The SON-to-rApp Conflict Matrix](/insights/ran-automation-conflict-matrix/).
+
 Working on parameter governance for a multivendor automation program? [Let's talk](/#contact).

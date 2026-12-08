@@ -48,4 +48,6 @@ A placement that is not specified becomes whatever the tooling defaults to. For 
 
 These three statements belong next to the loop's entry in the automation catalogue, alongside the readiness criteria in [Closed-Loop Readiness Scorecard: 8 Checks Before a Loop Touches the Live Network](/insights/closed-loop-readiness-scorecard/). An autonomy level is then something you can calculate from the profile if a board asks for it, which is the correct direction of travel: the spec produces the number, never the other way around.
 
+Autonomy decides who approves a change. Precedence decides which loop goes first when two of them reach for the same cell, which is a different question with its own answer: [The SON-to-rApp Conflict Matrix and a Closed-Loop Guardrail Checklist](/insights/ran-automation-conflict-matrix/).
+
 Defining autonomy profiles for a RAN automation program? [Let's talk](/#contact).

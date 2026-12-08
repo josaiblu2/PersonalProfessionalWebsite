@@ -75,4 +75,6 @@ No se trata de automatizar menos. Se trata de hacer explícito lo que hoy está 
 
 La predictibilidad de una red automatizada no se gana limitando lo que las funciones pueden hacer, sino sabiendo cuándo lo hacen. Un inventario de lazos sin calendario describe capacidades; con calendario, describe comportamiento.
 
+El solape en el tiempo es la mitad del problema. La otra mitad es qué funciones chocan cuando coinciden, y con qué consecuencia. Esa correspondencia, con la terminología de 3GPP y O-RAN y el guardarraíl mínimo de cada caso, está en [The SON-to-rApp Conflict Matrix](/insights/ran-automation-conflict-matrix/).
+
 ¿Estás dimensionando el solape entre lazos en un programa de automatización multivendor? [Hablemos](/#contact).
