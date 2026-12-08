@@ -665,3 +665,67 @@ El cuerpo del activo citable ya acredita la trayectoria con detalle operativo ve
 **Risk:** Bajo. Cambio de plantilla sin efecto en URLs, datos estructurados ni contenido.
 
 **Reusability:** Alta. El mecanismo que fije el idioma por pieza sirve para cualquier cadena de interfaz que el sitio tenga que decir en los dos idiomas.
+
+## BL-032 -- Destacar el activo citable en el listado o el homepage [PROPUESTO]
+
+**Status:** Propuesto. Requiere codigo. **No entra en el deploy de publicacion del activo**; se implementa despues, probablemente la semana del 12-14.
+**Registrado:** 2026-12-07 (decision de visibilidad del activo citable, v1.37 (5))
+
+**Observation:** El activo citable `ran-automation-conflict-matrix` es cualitativamente distinto de un post normal: matriz normativa con referencias verificadas, checklist de 16 puntos y practica de campo atribuida. Salvador lo describe como "remarkable" frente al resto del catalogo y no quiere que se diluya con las publicaciones de las semanas siguientes. **Hoy el sitio no tiene forma de destacarlo.**
+
+**Evidence:** Revision del 2026-12-07. El schema de `insights` en `src/content/config.ts` no declara ningun campo de destacado; `src/components/InsightsFeed.astro` linea 6 ordena unica y estrictamente por `pubDate` descendente y mapea todo el listado sin excepciones. Con una pieza por semana, el activo queda fuera de la primera pantalla en pocas semanas.
+
+**Impact:** Medio. El activo es la pieza que debe recibir y retener la demanda del pilar 1; perder su visibilidad en el listado desperdicia el unico canal que hoy rinde (busqueda organica: 1,632 impresiones contra 1,251 de LinkedIn, y 3 clics contra 0).
+
+**Recommendation:** Campo opcional `featured: z.boolean().optional()` en el schema de `insights`, y en `InsightsFeed.astro` ordenar primero por `featured` y luego por `pubDate` descendente, de modo que el comportamiento actual no cambie para ningun post que no lo declare. Opcionalmente, un bloque en el homepage que lo presente con su descripcion. **Alternativa descartada por ahora:** crear una seccion nueva para una sola pieza, que es prematuro y agrega riesgo (ver BL-034 para cuando haya 2 o 3).
+
+**Priority:** Media. Despues de publicar, no antes.
+
+**Risk:** Bajo. El campo es opcional y el orden degrada al comportamiento actual si nadie lo usa. Cambia una plantilla compartida, asi que entra con validacion de Deploy Preview.
+
+**Reusability:** Alta. Sirve para cualquier activo citable futuro.
+
+## BL-033 -- Version descargable en PDF del activo citable, con evento GA4 [PROPUESTO]
+
+**Status:** Propuesto y **aprobado en concepto** por Salvador el 2026-12-07. Se trabaja en paralelo para un deploy posterior al de publicacion.
+**Registrado:** 2026-12-07 (formato hibrido aprobado, v1.37 (7))
+
+**Observation:** Salvador quiere que el activo se perciba como un entregable, "como si fuera un documento, un libro, un ebook", no solo como una pagina mas. La idea original incluia portada, vista propia y descarga a cambio de correo. **La verja se descarto** (ver BL-034 y v1.37 (8)); lo que se conserva es la sensacion de entregable.
+
+**Evidence:** Precedente propio: el CV esta detras de una verja de correo y lleva **0 descargas en 11 semanas**, con ~10 visitantes reales al mes. A esa escala una verja captaria casi cero y, en esta pieza, romperia su razon de ser: que se indexe, se enlace y se cite.
+
+**Impact:** Medio en percepcion de valor y medio en medicion. Da un segundo evento intermedio en una pagina que hoy solo tendria lectura, y refuerza el camino que EXP-019 fase A abrio.
+
+**Recommendation:** Formato hibrido en cuatro partes:
+1. La pagina completa queda **abierta e indexable** en Insights. Nada del contenido se mueve detras de nada.
+2. Dentro de ella, un **PDF descargable con portada y diseno cuidado**, con la matriz de conflictos y el checklist de 16 puntos en formato utilizable durante una revision de diseno.
+3. **Sin pedir correo.** La descarga se mide con un **evento en GA4**, al modo de `cv_modal_open`, con su `event_label` propio. La dimension `event_label` ya quedo registrada y verificada el 12-04, asi que no hay trabajo de instrumentacion pendiente.
+4. El correo se pide **mas adelante**, cuando el trafico justifique una verja, y preferentemente sobre varios activos juntos (BL-034).
+
+**Estandar de calidad (Salvador, 2026-12-07):** **"debe quedar excelso"**. Autorizado traer informacion, ejemplos y skills que hagan falta para lograrlo, con una condicion: que sean **ad hoc a lo ya implementado** y no introduzcan dependencias ajenas al stack (Astro, Netlify, el pipeline de imagenes existente).
+
+**Priority:** Media-alta. Explicitamente **fuera del deploy de publicacion**, pero ya **no por presupuesto**: al desaparecer la restriccion de creditos el 12-07, el PDF va en un **deploy propio y separado**, que es justo lo que mantiene simple y de bajo riesgo el deploy de publicacion. Puede ir en la misma semana.
+
+**Risk:** Bajo-medio. El PDF es un activo estatico; el riesgo real es de peso de pagina y de mantener el PDF sincronizado con la pagina si esta cambia. Conviene generarlo desde la misma fuente.
+
+**Reusability:** Alta. El patron pagina abierta mas PDF medido sirve para todo activo citable posterior.
+
+## BL-034 -- Seccion propia de activos citables y landing tipo ebook [IDEA, prioridad baja]
+
+**Status:** Idea conservada a peticion explicita de Salvador el 2026-12-07, para que no se pierda al retomar el tema en semanas. **No se trabaja ahora.**
+**Registrado:** 2026-12-07 (v1.37 (8))
+
+**Observation:** Con 2 o 3 activos citables publicados, tiene sentido agruparlos en una seccion propia del sitio, al estilo "Frameworks" o "Resources", con una landing que los presente como entregables y ofrezca la descarga a cambio de correo.
+
+**Evidence:** Hoy existe **un solo** activo de este tipo, aun sin publicar. El trafico es de ~10 visitantes reales al mes y la verja del CV lleva 0 descargas en 11 semanas. Una verja a esta escala captaria casi cero, y aplicada al activo romperia la indexacion, el enlazado y el envio de trafico desde LinkedIn, que son su razon de ser.
+
+**Impact:** Alto cuando se cumplan las condiciones; nulo o negativo si se adelanta.
+
+**Recommendation:** Revisar esta entrada cuando se cumplan **las dos condiciones**: (a) existen 2 o 3 activos citables publicados, y (b) el volumen de visitantes calificados justifica una verja, es decir, cuando la restriccion que manda haya dejado de ser adquisicion. Entonces evaluar seccion propia, landing con portadas y captura de correo por descarga. Mientras no se cumplan, cada activo nuevo sigue el patron de BL-033: pagina abierta mas PDF sin verja.
+
+**Priority:** Baja. Entrada de memoria, no de ejecucion.
+
+**Risk:** El riesgo esta en adelantarla, no en posponerla.
+
+**Reusability:** N/A.
+
