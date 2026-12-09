@@ -6,8 +6,6 @@ coverImage: "./ric-smo.png"
 linkedinUrl: "https://www.linkedin.com/posts/salvador-ibarra-luna_this-article-explains-smo-and-ric-using-a-activity-7432801726044282880-fQIt?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAHdUJ4B2MN4INncxmIAgZdmF3VYSr1J55o"
 ---
 
-# RIC and SMO Explained: The “App Store” Model For RAN
-
 If you’ve worked in RAN long enough, you’ve probably lived this reality:
 A performance issue appears in one cluster.
 You investigate counters, traces, and logs.
@@ -19,14 +17,13 @@ Now zoom out.
 This is where **SMO** and **RIC** enter the conversation.
 But most explanations are too abstract, so I’ll use a simple mental model:
 
-**Think of SMO + RIC like an  “App Store” for your nework**
+## Think of SMO + RIC as an “App Store” for your network
 Not an app store for users.
 An app store for network behaviors.
 Instead of hard-coding every optimization into vendor-specific features, you add intelligent apps that can observe, decide, and act across the RAN using common interfaces.
 Let’s unpack that in plain terms.
-────────────────────────────────────────
 
-**The problem SMO/RIC is trying to solve**
+## The problem SMO/RIC is trying to solve
 
 Traditional RAN operations are often constrained by three realities:
 First, the network is increasingly software-driven, but operations are still human-driven.
@@ -37,8 +34,8 @@ Third, innovation is slow because it is embedded in long vendor release cycles.
 Even when a new capability exists, operationalizing it at scale is the hard part.
 In short: 5G flexibility increases faster than operational agility.
 SMO/RIC is an attempt to close that gap.
-────────────────────────────────────────
-**What is SMO, in one idea?**
+
+## What is SMO, in one idea?
 
 **SMO** (Service Management and Orchestration) is the management layer that coordinates RAN operations using automation and standardized interfaces.
 If you want a simple analogy:
@@ -51,9 +48,8 @@ It provides the foundation to run automation consistently:
 * Governance, where policies, permissions, and lifecycle control are managed.
 
 You can think of SMO as the platform that allows apps to exist and scale safely.
-────────────────────────────────────────
 
-**What is RIC, in one idea?**
+## What is RIC, in one idea?
 
 **RIC** (RAN Intelligent Controller) is the “brain” layer that hosts intelligent applications to optimize RAN behavior.
 In the app store analogy:
@@ -65,9 +61,8 @@ RIC usually comes in two “time scales”:
 
 The exact boundaries depend on implementation, but the practical takeaway is:
 RIC is the place where you deploy “network apps” that can recommend or automatically apply changes.
-────────────────────────────────────────
 
-**The “App Store” model: rApps and xApps**
+## The “App Store” model: rApps and xApps
 
 In this ecosystem, you’ll often hear two terms:
 
@@ -78,9 +73,8 @@ You don’t need to memorize definitions to understand the value.
 What matters is the outcome:
 Instead of waiting for a vendor feature roadmap, you can introduce a new optimization behavior by deploying an app.
 That is the mindset shift.
-────────────────────────────────────────
 
-**A simple flow: Data  Intent  Action  Verify**
+## A simple flow: Data → Intent → Action → Verify
 
 If you want the simplest “how it works” flow, it’s this:
 
@@ -94,8 +88,7 @@ Dashboards show you problems.
 Closed loops fix problems.
 And closed loops are the only way to scale 5G operations.
 
-────────────────────────────────────────
-**What kind of “apps” are we talking about?**
+## What kind of “apps” are we talking about?
 
 Here are examples that make sense even for newcomers, without going too deep into standards:
 
@@ -110,9 +103,7 @@ These are not “cool features.”
 These are operational levers.
 They reduce decision latency, standardize best practices, and create repeatable outcomes.
 
-────────────────────────────────────────
-
-**The real benefit is not openness. It’s scale.**
+## The real benefit is not openness. It’s scale.
 
 People often talk about O-RAN as an openness initiative.
 But the executive-grade value is simpler:
@@ -121,9 +112,8 @@ But the executive-grade value is simpler:
 
 When you can deploy an app once and apply a consistent logic across regions, vendors, and layers, you change the operating model.
 And that’s where ROI comes from.
-────────────────────────────────────────
 
-**Where operators get stuck: 4 common pitfalls**
+## Where operators get stuck: 4 common pitfalls
 
 * Data quality becomes the bottleneck when telemetry is incomplete, inconsistent, or not time-aligned across domains.
 * Closed-loop ambition fails when governance is missing, because automation without guardrails creates operational risk.
@@ -131,9 +121,8 @@ And that’s where ROI comes from.
 * Success is misunderstood when teams deploy platforms but do not redesign processes, roles, and KPIs around automation.
 This is why SMO/RIC is not just technology adoption.
 It’s an operating model transformation.
-────────────────────────────────────────
 
-**A practical way to start (especially for beginners)**
+## A practical way to start (especially for beginners)
 
 If you’re new to the topic or trying to educate a broader audience, start with this framing:
 
@@ -143,9 +132,8 @@ If you’re new to the topic or trying to educate a broader audience, start with
 * Step 4: Measure outcome, not just technical improvement (reduced incidents, faster recovery, improved experience consistency).
 
 That’s how “apps for RAN” become real.
-────────────────────────────────────────
 
-**The big idea to remember**
+## The big idea to remember
 
 5G RAN is becoming programmable.
 Programmability enables automation.

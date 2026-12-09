@@ -753,3 +753,24 @@ El cuerpo del activo citable ya acredita la trayectoria con detalle operativo ve
 **Risk.** Bajo, pero toca plantillas compartidas por los 169 posts, asi que entra en su propio PR y con revision de Deploy Preview.
 
 **Learning.** Las dos cosas llevaban tiempo ahi y ninguna aparecio en los builds ni en las revisiones de escritorio. Se encontraron al mirar la pagina en un navegador real con viewport de movil. **Un Quality Gate que solo compila no ve lo que el lector ve.**
+
+## BL-036 -- Separadores de caracteres de dibujo, negritas haciendo de titulo y flechas de Wingdings [RESUELTO 2026-12-08, entra con el deploy del pilar 1]
+
+**Status:** Corregido en la rama `content/i-8-pilar-1`. Viaja con el deploy de la pagina pilar del 2026-12-15. Lo detecto Salvador mirando la pagina en produccion.
+**Registrado:** 2026-12-08.
+
+**Observation (1): lineas de guiones que no son una regla.** Dos posts usaban una fila de cuarenta caracteres `─` (U+2500, dibujo de caja) como separador de seccion, heredada de cuando el texto se escribio para LinkedIn. **Markdown no los interpreta como regla horizontal** -- eso requiere `---` o `***` -- asi que los imprimia como texto. Peor: no habia linea en blanco entre el separador, el titulo en negrita y el parrafo, de modo que markdown fundia los tres en **un solo parrafo**. El lector veia la linea, el titulo y el cuerpo corriendo juntos.
+
+**Observation (2): negritas haciendo de encabezado.** Los mismos posts no tenian ni un `##`: las secciones se marcaban con `**texto en negrita**`. Como la plantilla pinta toda negrita en teal (`prose-strong:text-teal`) y el teal es tambien el color de los enlaces, **esos titulos parecian enlaces y no lo eran**. Ademas no generaban estructura de encabezados para buscadores ni para lectores de pantalla.
+
+**Observation (3): flechas de Wingdings.** Seis caracteres **U+F0E0**, del area de uso privado de Unicode, repartidos en dos posts. Son flechas pegadas desde Word o PowerPoint: no son texto valido y se ven como un hueco o un cuadro segun la fuente. Aparecian justo en dos secuencias que dependen de la flecha para entenderse: `Data → Intent → Action → Verify` y `Measure → Decide → Act → Learn`.
+
+**Evidence.** Barrido de los 169 posts el 2026-12-08: solo **2 posts** con lineas de dibujo (`net-automation-maturity`, 6 lineas, y `ric-smo-explained`, 10) y solo **2 posts** con caracteres de uso privado (`SON-101` y `ric-smo-explained`, 3 cada uno). Se descarto un falso positivo: `human-in-the-loop-autonomy-levels` y `parameter-ownership-automated-ran` usan negrita como entradilla dentro del parrafo, que es un estilo deliberado y se ve bien.
+
+**Fix.** `net-automation-maturity` queda resuelto por la reescritura de I-8, que ya nace con nueve `##` y sin caracteres de dibujo. En `ric-smo-explained`: once negritas convertidas en `##` reales, diez lineas de dibujo eliminadas, **H1 duplicado del cuerpo retirado** (hallazgo S-4, el mismo de I-11b) y una errata corregida en un titulo ("your nework"). En `SON-101` y `ric-smo-explained`, las seis flechas U+F0E0 sustituidas por `→`. Sin cambios de sentido en ningun texto.
+
+**Impact.** Medio en legibilidad y en estructura. `ric-smo-explained` es ademas uno de los once satelites del pilar 1, asi que gana encabezados justo cuando empieza a recibir trafico del pilar.
+
+**Decision pendiente aparte (no se toca aqui).** La regla `prose-strong:text-teal` pinta toda negrita del mismo color que los enlaces en los 169 posts. Resuelto el caso concreto de estos dos posts, queda la pregunta de fondo: si conviene que negrita y enlace compartan color. Es un cambio de plantilla que afecta a todo el catalogo y lo decide Salvador.
+
+**Learning.** El mismo patron que BL-035: ninguno de estos defectos rompe el build, y los tres llevaban meses publicados. Se encontraron **mirando la pagina**, no compilandola.
