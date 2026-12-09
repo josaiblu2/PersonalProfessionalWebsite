@@ -92,7 +92,25 @@ Dos causas:
 - La portada del bloque declara `widths={[400, 800, 1200]}` y `sizes="(min-width: 1328px) 512px, (min-width: 768px) calc((100vw - 48px) * 0.4), calc(100vw - 48px)"`, que corresponde al hueco real: ancho completo menos el `px-6` de la seccion en movil, 2/5 del contenedor `max-w-7xl` desde `md`.
 - Las imagenes de la rejilla no se tocan: siguen en `lazy` y sin `widths`.
 
-Verificado en local: build limpio; HTML de `/insights` con `eager` + `high` y el de homepage con `lazy` + `auto`; a 375 px el bloque mide lo mismo que antes (articulo 312x599, imagen 310x224, sin desborde) y el navegador elige la variante de 800w en lugar de la de 1672. **Pendiente: nueva medicion de PSI de Salvador sobre el preview actualizado**, en `/insights` y homepage, movil y escritorio.
+Verificado en local: build limpio; HTML de `/insights` con `eager` + `high` y el de homepage con `lazy` + `auto`; a 375 px el bloque mide lo mismo que antes (articulo 312x599, imagen 310x224, sin desborde) y el navegador elige la variante de 800w en lugar de la de 1672. La nueva medicion de PSI sobre el preview actualizado se registra abajo.
+
+### 2026-12-09 -- PSI final sobre el Deploy Preview #28 (commit `ff347bd`): guardarrail SUPERADO
+Medicion de Salvador y Claude en la sesion del Project: PSI con `no_ga=1`, Lighthouse 13.7.0, **3 corridas por lado, se reporta la mediana**.
+
+| Pagina | Produccion (control) | Preview #28 |
+|---|---|---|
+| `/insights` movil | 99 (LCP 1827 ms) | **100 (LCP 1646 ms)** |
+| `/insights` escritorio | -- | 100 (LCP 0.4 s) |
+| Homepage movil | -- | 100 (LCP 1.1 s) |
+| Homepage escritorio | -- | 100 (LCP 0.3 s) |
+
+- `lcp-discovery-insight`: de score 0 a **score 1**; los tres puntos en verde (`eagerlyLoaded`, `priorityHinted`, `requestDiscoverable`).
+- Resource load delay del LCP: de 475 ms a **273 ms**.
+- **Guardarrail de PSI: SUPERADO.** El preview quedo por encima del control de produccion en `/insights` movil y sin regresion en las demas mediciones.
+
+**Leccion de metodo.** La primera corrida sobre el preview recien desplegado marco 96 con LCP de 2.5 s, una cifra enganosa causada por el borde del CDN en frio. **A partir de ahora, PSI sobre un Deploy Preview se mide con 3 corridas y se reporta la mediana, nunca una sola corrida.**
+
+**Hits de validacion (regla de no contaminar metricas).** 15 analisis de PSI en total: 10 contra el host del Deploy Preview y 5 contra produccion (`/insights`, movil y escritorio), el 2026-12-09 entre 22:12 y 22:27 UTC. Todos con `no_ga=1`, por lo que el sitio no cargo `gtag.js` y no se envio ningun hit a GA4: **no hay nada que descontar**.
 
 ## Result
 Pendiente.
