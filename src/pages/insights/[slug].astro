@@ -83,7 +83,7 @@ const structuredData = {
       <header class="p-8 md:p-12 border-b border-white/10 bg-[#020617]/50">
         <div class="space-y-4 max-w-3xl">
           <span class="text-sm text-teal font-mono uppercase tracking-widest font-bold">
-            {post.data.pubDate.toLocaleDateString('en-US', { day:'numeric', month: 'long', year: 'numeric' })}
+            {post.data.pubDate.toLocaleDateString('en-US', { day:'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
           </span>
           {post.data.updatedDate && (
             <span class="block text-xs text-slate-400 font-mono uppercase tracking-widest">
@@ -190,5 +190,17 @@ const structuredData = {
   :global(.prose strong) {
     color: #14B8A6 !important;
     font-weight: 700 !important;
+  }
+
+  /* Tablas anchas en movil: el contenedor de prose las recortaba en lugar de
+     permitir desplazamiento, asi que las columnas de la derecha quedaban
+     inalcanzables (medido el 2026-12-08: la matriz de conflictos ocupa 699 px
+     dentro de un contenedor de 325 px). Se les da desplazamiento horizontal
+     propio en lugar de recortarlas. */
+  :global(.prose table) {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
   }
 </style>
