@@ -4,6 +4,7 @@ pubDate: 2026-12-08
 description: "Two closed loops want the same cell. This conflict matrix maps SON and rApp collisions to 3GPP and O-RAN terms, with a 16-point checklist for live networks."
 coverImage: "./ran-automation-conflict-matrix.jpg"
 imageAlt: "RF coverage prediction plot in dark blue and teal: one sector lobe highlighted as contested, a solid path applying a CCO tilt and power change, a dashed path from MRO blocked at the edge of the locked influence zone"
+featured: true
 ---
 
 Every closed-loop project eventually reaches the same question: what happens when two automations want to move the same cell in opposite directions?

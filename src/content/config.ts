@@ -24,6 +24,12 @@ const insightsCollection = defineCollection({
     coverImage: image().optional(),
     imageAlt: z.string().optional(),
     linkedinUrl: z.string().url().optional(),
+    // BL-032/EXP-023: destaca un activo de referencia (matriz, framework,
+    // checklist) por encima del orden por pubDate. Opcional y por defecto
+    // false, para no tocar los 169 posts existentes. Lo consume
+    // InsightsFeed.astro, que lo saca de la rejilla y lo pone en un bloque
+    // propio sobre ella. Con varios destacados solo asciende el mas reciente.
+    featured: z.boolean().default(false),
   }),
 });
 
