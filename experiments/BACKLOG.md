@@ -666,9 +666,9 @@ El cuerpo del activo citable ya acredita la trayectoria con detalle operativo ve
 
 **Reusability:** Alta. El mecanismo que fije el idioma por pieza sirve para cualquier cadena de interfaz que el sitio tenga que decir en los dos idiomas.
 
-## BL-032 -- Destacar el activo citable en el listado o el homepage [PROPUESTO]
+## BL-032 -- Destacar el activo citable en el listado o el homepage [EN CURSO]
 
-**Status:** Propuesto. Requiere codigo. **No entra en el deploy de publicacion del activo**; se implementa despues, probablemente la semana del 12-14.
+**Status:** En curso. Diseno aprobado por Salvador el 2026-12-09 (bloque propio sobre la rejilla, homepage y /insights). Implementado en la rama `feat/bl-032-activo-destacado`, medido como **EXP-023**.
 **Registrado:** 2026-12-07 (decision de visibilidad del activo citable, v1.37 (5))
 
 **Observation:** El activo citable `ran-automation-conflict-matrix` es cualitativamente distinto de un post normal: matriz normativa con referencias verificadas, checklist de 16 puntos y practica de campo atribuida. Salvador lo describe como "remarkable" frente al resto del catalogo y no quiere que se diluya con las publicaciones de las semanas siguientes. **Hoy el sitio no tiene forma de destacarlo.**
