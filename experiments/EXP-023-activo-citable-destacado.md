@@ -70,6 +70,30 @@ KEEP si, pasado el pico de LinkedIn, el activo sostiene visitas con origen en `/
 ## Quality Gate
 Pendiente, lo corre Salvador en VS Code. Checklist completa en `AI-Closed-Loop-Website-Optimization/bl-032-activo-destacado/paquete-implementacion.md`, apartado 5. Incluye revision en viewport de movil en navegador real, no solo build, por la leccion del 2026-12-08.
 
+### 2026-12-09 -- PSI del Deploy Preview #28: guardarrail disparado y corregido
+Medicion de Salvador sobre el Deploy Preview, con `no_ga=1` y Lighthouse 13.7.0:
+
+| Pagina | Produccion | Preview #28 |
+|---|---|---|
+| `/insights` movil | 99 (LCP 1.9 s) | **85 (LCP 4.2-4.3 s)** |
+| `/insights` escritorio | 100 (LCP 0.6 s) | 99 (LCP 0.8 s) |
+| Homepage movil | 98 | 98 |
+| Homepage escritorio | 100 | 100 |
+
+**Guardarrail disparado en `/insights` movil.** Elemento LCP: la portada del bloque destacado (`div.max-w-7xl > article.bg-navy-light/50 > a.block > img.w-full`). La auditoria `lcp-discovery-insight` falla con score 0: `eagerlyLoaded: false` (la imagen usaba `loading="lazy"`), `priorityHinted: false` (sin `fetchpriority="high"`); `requestDiscoverable: true` es correcto. El tramo mayor del desglose del LCP es un resource load delay de 475 ms.
+
+Dos causas:
+1. **Prioridad:** la portada, ahora elemento LCP de `/insights`, cargaba en `lazy` y sin `fetchpriority`.
+2. **Tamano:** se servia a 1672x941 para un hueco de ~362x224 en movil, porque el `<Image>` no declaraba `widths` ni `sizes`.
+
+**Arreglo aplicado (opcion B, aprobada por Salvador):**
+- `InsightsFeed.astro` recibe la prop `featuredPriority` (por defecto `false`). Con ella activa, la portada del bloque usa `loading="eager"` y `fetchpriority="high"`; sin ella, `lazy` y `auto`, como antes.
+- Solo `src/pages/insights.astro` la pasa. La homepage no: ahi el bloque esta muy por debajo del pliegue y adelantar su descarga competiria con el LCP del hero.
+- La portada del bloque declara `widths={[400, 800, 1200]}` y `sizes="(min-width: 1328px) 512px, (min-width: 768px) calc((100vw - 48px) * 0.4), calc(100vw - 48px)"`, que corresponde al hueco real: ancho completo menos el `px-6` de la seccion en movil, 2/5 del contenedor `max-w-7xl` desde `md`.
+- Las imagenes de la rejilla no se tocan: siguen en `lazy` y sin `widths`.
+
+Verificado en local: build limpio; HTML de `/insights` con `eager` + `high` y el de homepage con `lazy` + `auto`; a 375 px el bloque mide lo mismo que antes (articulo 312x599, imagen 310x224, sin desborde) y el navegador elige la variante de 800w en lugar de la de 1672. **Pendiente: nueva medicion de PSI de Salvador sobre el preview actualizado**, en `/insights` y homepage, movil y escritorio.
+
 ## Result
 Pendiente.
 

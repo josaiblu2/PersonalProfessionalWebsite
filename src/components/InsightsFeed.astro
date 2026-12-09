@@ -2,6 +2,15 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 
+interface Props {
+  // EXP-023 guardarrail: solo /insights lo activa, porque ahi la portada del
+  // bloque destacado es el elemento LCP. En la homepage el bloque queda muy
+  // por debajo del pliegue y adelantar su descarga competiria con el hero.
+  featuredPriority?: boolean;
+}
+
+const { featuredPriority = false } = Astro.props;
+
 const posts = await getCollection('insights');
 
 // BL-032/EXP-023: el activo de referencia se presenta en un bloque propio
@@ -35,6 +44,10 @@ const sortedPosts = posts
             <Image
               src={featured.data.coverImage}
               alt={featured.data.imageAlt || featured.data.title}
+              loading={featuredPriority ? 'eager' : 'lazy'}
+              fetchpriority={featuredPriority ? 'high' : 'auto'}
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 1328px) 512px, (min-width: 768px) calc((100vw - 48px) * 0.4), calc(100vw - 48px)"
               class="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500"
             />
           </a>
