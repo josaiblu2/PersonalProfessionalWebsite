@@ -54,4 +54,6 @@ And that's a much bigger mission than simply running another application.
 
 What do you think?
 Should rApps focus on full automation, or should their primary role be to augment engineering decision-making?
+An rApp is only ever as useful as the operating model around it. Whether a marketplace app changes anything depends on how far the programme has travelled from scripted changes to governed loops, which is the subject of [closed-loop automation maturity](/insights/net-automation-maturity/).
+
 #OpenRAN #rApps #SMO #NetworkAutomation #AI #RAN #5G #Telecommunications #Automation #ORAN #EngineeringLeadership

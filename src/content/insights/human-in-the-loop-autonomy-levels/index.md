@@ -31,6 +31,8 @@ A mature mobility loop might read machine, machine, machine, machine, human: it 
 
 The intent row is the one that stays human longest in practice, and a good deal of what gets presented as full autonomy is really a system operating at full execution autonomy under objectives a person still writes. That is worth stating plainly rather than rounding up, as [L4 Autonomous Networks: It Takes More Than Automation](/insights/l4-autonomous-networks/) argues from the architectural side.
 
+Treating autonomy as a property of each function, rather than a grade for the whole network, is itself a marker of where a programme sits on the way from scripts to [governed loops](/insights/net-automation-maturity/).
+
 ## The three places a human can sit
 
 "We keep a human in the loop" is treated as a safety statement. It is a placement decision, and the three available placements behave very differently.

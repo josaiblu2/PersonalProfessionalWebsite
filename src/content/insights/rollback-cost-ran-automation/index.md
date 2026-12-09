@@ -89,4 +89,6 @@ Four questions in writing close this check:
 
 A function that answers all four is reversible by design. One that answers only the third term of the sum has a revert button and a story about it.
 
+A reversal that has been timed rather than described is what separates a closed loop from a scheduled change. The rest of that distinction is in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 If you are writing rollback policy for a real automation programme and want a second opinion on the ledger, [let's talk](/#contact).

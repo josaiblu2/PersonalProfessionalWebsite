@@ -53,4 +53,6 @@ clear policies, safe guardrails, and continuous verification.
 Because a self-optimizing network is not one that changes constantly.
 It’s one that improves continuously—safely.
 
+Once the basics are clear, the next question is how far an operator has actually moved from scripted changes to loops that verify themselves. There is a four-level model for answering that in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 #SON #SelfOptimizingNetworks #RAN #5G #NetworkAutomation #RANOptimization #Telecom #TelecomStrategy #DigitalTransformation #AIinTelecom

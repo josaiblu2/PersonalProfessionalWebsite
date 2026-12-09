@@ -24,4 +24,6 @@ I see this as a natural step after SON and rApps. Those gave us the tools to act
 
 If you want to start today, pick one use case and write its intent in a single sentence with numbers. If you cannot measure it, the network cannot pursue it.
 
+Intent is the third of four levels. What comes after it, and what has to exist before you can get there safely, is in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 #5G #RAN #IntentBasedNetworking #SMO #ORAN #AutonomousNetworks #TelecomInnovation

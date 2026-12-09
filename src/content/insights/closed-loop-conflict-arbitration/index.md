@@ -59,4 +59,6 @@ The workable approach is to invert it. Instead of inspecting every possible acti
 
 Before any of this goes near a live network, the governance questions matter more than the algorithm, and you can score a loop against them with the [closed loop readiness scorecard](/insights/closed-loop-readiness-scorecard/).
 
+Arbitration becomes necessary at a specific point in a programme's evolution, not from day one. Where that point falls is part of [closed-loop automation maturity](/insights/net-automation-maturity/).
+
 If you are designing arbitration for a multi loop environment and want a second pair of eyes on the precedence model, [get in touch](/#contact).

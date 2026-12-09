@@ -22,6 +22,8 @@ Parameter ownership is often confused with team responsibility. They are related
 
 The useful unit is the parameter class, not the individual parameter. Nobody can govern thousands of attributes one by one. Grouping by class keeps the register readable and keeps the rules enforceable in the SMO or CM pipeline.
 
+Ownership only becomes enforceable once there is an operating model to enforce it, which is a question of [automation maturity](/insights/net-automation-maturity/) before it is a question of tooling.
+
 ## The ownership register
 
 This is the artifact worth building before any closed loop gets write access. One row per parameter class, four decisions per row. The content below is a reference pattern for a multivendor 5G network; the specific assignment will differ per operator, per vendor feature set and per automation maturity.

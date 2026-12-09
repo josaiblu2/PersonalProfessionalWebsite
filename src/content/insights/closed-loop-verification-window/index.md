@@ -85,4 +85,6 @@ When the window still does not fit, there are only four honest moves:
 
 All four are defensible. What is not defensible is a loop with a 15 minute verification window on a cell that needs two weeks, because that loop will keep acting and will keep reporting success. The maturity levels in [Network Automation Maturity](/insights/net-automation-maturity/) stop being descriptive at exactly this point and start being a constraint.
 
+Verification is the step that makes a loop closed rather than merely automated, and it is the one most programmes postpone. Why that matters at each level of maturity: [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 If you are sizing verification windows for a real automation programme and want a second opinion on where the arithmetic closes, [let's talk](/#contact).

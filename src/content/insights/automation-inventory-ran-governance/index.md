@@ -34,6 +34,8 @@ Fields 8 and 9 are the ones most often missing, and they are the pair that makes
 
 Two fields deliberately absent: approval status and performance. An inventory records what exists. Whether a loop should keep its write access is a separate judgement, and the criteria for it are in [Closed-Loop Readiness Scorecard: 8 Checks Before a Loop Touches the Live Network](/insights/closed-loop-readiness-scorecard/). Keep the two artifacts separate or the inventory turns into a review document that nobody updates.
 
+The inventory is what makes every later governance decision possible, which is why it belongs before the move to [policy-driven and closed-loop operation](/insights/net-automation-maturity/), not after it.
+
 ## Where the unlisted loops hide
 
 Discovery by interview produces the loops people remember. These six categories are where the rest tend to sit, and they are worth checking explicitly.

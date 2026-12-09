@@ -49,4 +49,6 @@ Optimization is always a compromise… never a perfect state.
 And the real value of CICO is not eliminating problems…
 It is deciding which problems we are willing to accept.
 
+Functions like this one rarely run alone on a cell, and what decides whether they coexist is the operating model around them rather than the tuning inside them. See [closed-loop automation maturity](/insights/net-automation-maturity/).
+
 #5G #RAN #CICO #RANOptimization #SON #ORAN #Telecom #NetworkOptimization #AIinTelecom

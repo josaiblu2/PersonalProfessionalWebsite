@@ -25,6 +25,8 @@ Un programa de automatización se mide por el número de funciones activas. Lo q
 
 Un piloto típico valida que cada función hace lo suyo, y en el mejor de los casos verifica dos o tres interacciones conocidas. Con ocho lazos, eso deja veinticinco parejas que llegan a producción sin haber sido observadas nunca juntas.
 
+Ese crecimiento es la razón por la que la coordinación deja de ser opcional a partir de cierto nivel de [madurez de automatización](/insights/net-automation-maturity/).
+
 ## El solape es temporal antes que lógico
 
 La intuición habitual es que dos funciones solo se estorban si escriben el mismo parámetro. Esa es la forma fácil del problema, y la propiedad exclusiva de parámetros la resuelve. La forma difícil es otra: dos funciones que nunca comparten un atributo sí comparten la celda y el tiempo. Una actúa mientras la otra todavía está midiendo el efecto de su propio cambio, y la segunda atribuye a su acción un movimiento de KPI que no produjo.

@@ -42,4 +42,6 @@ As we move towards O-RAN, SMO, and rApps, DLB will not disappear. It will evolve
 But the principle remains the same: automation is only as good as the strategy behind it.
 Sometimes, the biggest improvement does not come from enabling a feature… but from truly understanding its limits.
 
+Load balancing is also the classic case of two functions pulling the same handover boundary in opposite directions, which makes it a coordination problem before it is a tuning one. Where that sits in the wider picture: [closed-loop automation maturity](/insights/net-automation-maturity/).
+
 #5G #RAN #RANOptimization #SON #ORAN #Telecom #Wireless #NetworkOptimization #AIinTelecom

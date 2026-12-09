@@ -144,3 +144,4 @@ Think:
 **A platform to deploy intelligence at scale.**
 That’s the app store model for RAN.
 
+What the app store model does not hand you is the operating model to run those apps safely on a live network. That part is [closed-loop automation maturity](/insights/net-automation-maturity/).
