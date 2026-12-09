@@ -33,7 +33,7 @@ const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDa
             <div class="p-6 flex flex-col flex-1">
                 <div class="flex justify-between items-start mb-4">
                     <span class="text-xs text-slate/60 font-mono">
-                        {post.data.pubDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                        {post.data.pubDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}
                     </span>
                 </div>
                 

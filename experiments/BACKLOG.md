@@ -729,3 +729,27 @@ El cuerpo del activo citable ya acredita la trayectoria con detalle operativo ve
 
 **Reusability:** N/A.
 
+
+## BL-035 -- Tablas anchas recortadas en movil y fecha dependiente de la zona del build [RESUELTO 2026-12-08]
+
+**Status:** Resuelto en la rama `fix/tablas-moviles-y-zona-horaria`, desplegado fuera de ciclo el 2026-12-08 por urgencia.
+**Registrado:** 2026-12-08, durante la revision en local de la pagina pilar con el navegador integrado.
+
+**Observation (1), el grave.** El contenedor de `prose` no permitia desplazamiento horizontal, asi que **las tablas mas anchas que la pantalla se recortaban en lugar de poder arrastrarse**. En movil, las columnas de la derecha quedaban inalcanzables. No se nota a simple vista porque la pagina en si no se desborda.
+
+**Evidence.** Medido en el navegador a 375 px de ancho el 2026-12-08:
+- `ran-automation-conflict-matrix`, la matriz de conflictos: tabla de **699 px dentro de un contenedor de 325 px**. Cuatro de sus seis columnas inalcanzables, incluidas referencia 3GPP, clase O-RAN y guardarrail minimo.
+- `net-automation-maturity`, el mapa de preguntas: 411 px en 325 px; la tercera columna, la de los enlaces, cortada.
+- `document.scrollWidth == clientWidth`: la pagina no se desborda, solo recorta el contenido de la tabla.
+
+**Impact.** Alto y urgente. El activo citable estaba en produccion desde ese mismo dia y su post de LinkedIn salia a la manana siguiente; el trafico de LinkedIn es mayoritariamente movil, de modo que el lanzamiento habria mandado a los lectores a una matriz con mas de la mitad de sus columnas inaccesibles. Afecta a **14 posts con tabla**, no solo a estos dos.
+
+**Fix.** Cuatro lineas en el bloque `<style>` que ya existia en la plantilla de posts: `display: block`, `width: max-content`, `max-width: 100%` y `overflow-x: auto` sobre `.prose table`. Verificado en vivo antes de commitear: en movil la matriz pasa a desplazable, 699 px accesibles dentro de 261 px visibles; en escritorio queda igual que antes, 750 px dentro de un contenedor de 846, sin desplazamiento.
+
+**Observation (2), menor.** `pubDate` se formateaba con `toLocaleDateString` **sin** `timeZone`, mientras que `updatedDate`, tres lineas mas abajo en el mismo archivo, si lo pasaba. Como `pubDate` sin hora se interpreta como medianoche UTC, en cualquier build hecho al oeste de UTC la fecha mostrada retrocedia un dia. Produccion no estaba afectada porque Netlify construye en UTC, pero todos los builds locales de Salvador mostraban un dia menos en los 169 posts.
+
+**Fix (2).** Se anade `timeZone: 'UTC'` a las dos llamadas que lo omitian, en `[slug].astro` y en `InsightsFeed.astro`. No es endurecimiento especulativo: alinea `pubDate` con lo que el mismo archivo ya hacia para `updatedDate`.
+
+**Risk.** Bajo, pero toca plantillas compartidas por los 169 posts, asi que entra en su propio PR y con revision de Deploy Preview.
+
+**Learning.** Las dos cosas llevaban tiempo ahi y ninguna aparecio en los builds ni en las revisiones de escritorio. Se encontraron al mirar la pagina en un navegador real con viewport de movil. **Un Quality Gate que solo compila no ve lo que el lector ve.**
