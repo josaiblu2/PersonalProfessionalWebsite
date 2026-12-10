@@ -6,6 +6,7 @@ coverImage: "./ran-automation-conflict-matrix.jpg"
 imageAlt: "RF coverage prediction plot in dark blue and teal: one sector lobe highlighted as contested, a solid path applying a CCO tilt and power change, a dashed path from MRO blocked at the edge of the locked influence zone"
 featured: true
 linkedinUrl: "https://lnkd.in/p/eKXjUSRa"
+fieldKit: "/assets/field-kit/ran-automation-conflict-matrix-field-kit.pdf"
 ---
 
 Every closed-loop project eventually reaches the same question: what happens when two automations want to move the same cell in opposite directions?

@@ -4,6 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import MainLayout from '../../layouts/MainLayout.astro';
 import PostAuthorBlock from '../../components/PostAuthorBlock.astro';
 import CvRequestModal from '../../components/CvRequestModal.astro';
+import FieldKitDownload from '../../components/FieldKitDownload.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('insights');
@@ -118,7 +119,17 @@ const structuredData = {
           </div>
         )}
 
+        {/* BL-033: field kit descargable, solo si el post lo declara. Va despues
+            de la portada (no la desplaza: es el elemento LCP) y antes del texto. */}
+        {post.data.fieldKit && (
+          <FieldKitDownload variant="top" href={post.data.fieldKit} slug={post.slug} />
+        )}
+
         <Content />
+
+        {post.data.fieldKit && (
+          <FieldKitDownload variant="bottom" href={post.data.fieldKit} slug={post.slug} />
+        )}
 
         {/* EXP-019 fase B: bloque de autor y oferta. Fuera de .prose para que
             los estilos de tipografia del post no lo alteren. */}
