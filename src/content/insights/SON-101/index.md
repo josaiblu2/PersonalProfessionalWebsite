@@ -21,7 +21,7 @@ It follows the same logic used in autopilot systems, smart thermostats, or indus
 * Act: The system applies changes (parameters, neighbor relations, load balancing actions, healing actions).
 * Verify: It checks if the change improved the situation, and can rollback if the impact is negative.
 
-That’s the core idea: **Measure  Decide  Act  Learn**
+That’s the core idea: **Measure → Decide → Act → Learn**
 So what does SON actually optimize in real networks?
 
 Here are a few practical examples people can understand:

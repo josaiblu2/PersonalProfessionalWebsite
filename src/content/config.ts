@@ -30,6 +30,10 @@ const insightsCollection = defineCollection({
     // InsightsFeed.astro, que lo saca de la rejilla y lo pone en un bloque
     // propio sobre ella. Con varios destacados solo asciende el mas reciente.
     featured: z.boolean().default(false),
+    // BL-033: ruta servida (bajo public/) del PDF descargable del post, p. ej.
+    // "/assets/field-kit/<slug>-field-kit.pdf". Opcional: si esta ausente,
+    // [slug].astro no renderiza ningun boton de descarga (FieldKitDownload).
+    fieldKit: z.string().optional(),
   }),
 });
 
