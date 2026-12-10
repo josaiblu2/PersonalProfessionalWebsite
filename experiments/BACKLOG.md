@@ -685,10 +685,16 @@ El cuerpo del activo citable ya acredita la trayectoria con detalle operativo ve
 
 **Reusability:** Alta. Sirve para cualquier activo citable futuro.
 
-## BL-033 -- Version descargable en PDF del activo citable, con evento GA4 [PROPUESTO]
+## BL-033 -- Version descargable en PDF del activo citable, con evento GA4 [EN CURSO]
 
-**Status:** Propuesto y **aprobado en concepto** por Salvador el 2026-12-07. Se trabaja en paralelo para un deploy posterior al de publicacion.
+**Status:** En curso. Diseno aprobado por Salvador el 2026-12-09. Implementado en la rama `feat/bl-033-field-kit`; se mide como KPI secundario de **EXP-023**, sin ledger propio.
 **Registrado:** 2026-12-07 (formato hibrido aprobado, v1.37 (7))
+
+**Implementacion (2026-12-09):**
+- **Archivo:** `public/assets/field-kit/ran-automation-conflict-matrix-field-kit.pdf` (90 KB), servido en `/assets/field-kit/`. PDF de **8 paginas, tamano Carta**.
+- **Sin verja de correo:** enlace directo con atributo `download`.
+- **Dos puntos de descarga** en el post, solo si su frontmatter declara `fieldKit` (campo opcional nuevo del schema): una linea discreta antes del texto, debajo de la portada, y una tarjeta al cierre, antes del bloque de autor. Componente `FieldKitDownload.astro`.
+- **Evento GA4 secundario `field_kit_download`**, `event_category: Content_Engagement`, `event_label` = slug del post. **Sin prefijo `tier1_`** por decision de Salvador, para no contaminar la serie Tier 1. Un solo manejador para los dos botones; respeta el opt-out de EXP-018 (`?no_ga=1`) y la descarga funciona aunque `gtag` no exista.
 
 **Observation:** Salvador quiere que el activo se perciba como un entregable, "como si fuera un documento, un libro, un ebook", no solo como una pagina mas. La idea original incluia portada, vista propia y descarga a cambio de correo. **La verja se descarto** (ver BL-034 y v1.37 (8)); lo que se conserva es la sensacion de entregable.
 

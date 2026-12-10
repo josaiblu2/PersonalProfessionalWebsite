@@ -19,7 +19,7 @@ Si el activo citable se presenta en un bloque propio sobre la rejilla, con etiqu
 **Prominencia del activo en el listado de Insights.** Una sola variable: posicion y tratamiento visual. No se toca el texto del activo, ni su portada, ni su enlazado interno, ni la pagina pilar.
 
 ## Target KPI
-Sesiones y `page_view` de `/insights/ran-automation-conflict-matrix/` en GA4, y la proporcion de esas visitas cuya pagina anterior es `/` o `/insights`. Secundario a partir de BL-033: descargas del field kit en PDF (evento de GA4) por visita al activo.
+Sesiones y `page_view` de `/insights/ran-automation-conflict-matrix/` en GA4, y la proporcion de esas visitas cuya pagina anterior es `/` o `/insights`. Secundario a partir de BL-033: descargas del field kit en PDF (evento de GA4 `field_kit_download`, dado de alta el 2026-12-09) por visita al activo.
 
 ## Guardrail KPI
 - PSI de la homepage y de `/insights` sin regresion frente a 98 mobile / 100 desktop, CLS 0. El bloque no agrega imagenes: la portada del activo se mueve de la rejilla al bloque, no se duplica.
