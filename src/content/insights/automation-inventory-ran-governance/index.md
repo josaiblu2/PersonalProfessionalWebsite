@@ -4,6 +4,7 @@ pubDate: 2026-12-07
 description: "Build an automation inventory for the RAN with the twelve fields every loop entry needs and the six places unlisted loops hide in a live network."
 coverImage: "./automation-inventory-ran-governance.jpg"
 imageAlt: "Cinematic deep blue and teal render of a dark grid of identical network nodes where a few scattered nodes glow brightly and the rest stay unlit, labeled unlisted"
+linkedinUrl: "https://lnkd.in/p/eaiwpRD6"
 ---
 
 Every governance conversation about RAN automation starts one step too late. Teams discuss precedence, guardrails, rollback and approval gates, all of which are useful, and all of which assume a list of loops that in most networks does not exist in a usable form.

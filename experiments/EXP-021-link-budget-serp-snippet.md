@@ -112,6 +112,25 @@ Impresiones diarias de `link budget`: 64, 76, 61, 48, **85, 98, 68** del 11-26 a
 **Titulo en el SERP: no comprobable con esta corrida.** La API de Search Console no devuelve el titulo ni el fragmento que Google muestra, asi que **no se puede saber por esta via si conserva "Link budget 5G NR: cuando el uplink limita la cobertura" o lo reescribe**; no se supone ni en un sentido ni en otro. Comprobarlo requiere abrir el SERP a mano, como se hizo el 11-27.
 **Sin cambio de estado.** Segunda de las dos lecturas de linea de salida: no justifica revertir ni iterar. La ventana de 4 semanas cierra hacia el 2026-12-28.
 
+**Segunda lectura posterior al cambio (checkpoint semanal del 2026-12-11, bloque B2).** Datos de Search Console hasta el **2026-12-09**, es decir **10 dias** de serie posteriores al despliegue del 11-30. Es la segunda de las dos lecturas declaradas de linea de salida, no resultado.
+
+| Metrica | Linea base (10-29 a 11-25) | 28 dias (11-12 a 12-09) | 7 dias (12-03 a 12-09) | 7 dias previos (11-26 a 12-02) |
+|---|---|---|---|---|
+| Impresiones de la consulta `link budget` | 327 | **1,330** | **512** | 500 |
+| Clics de la consulta `link budget` | 0 | **0** | **0** | 0 |
+| Posicion media | 7.4 | **7.4** | **7.2** | 7.5 |
+| Pagina destino | `link-budget-la-ecuacion`, unica | la misma, unica | la misma, unica | la misma |
+
+Impresiones diarias de `link budget` del 12-03 al 12-09: **91, 74, 56, 48, 78, 80, 85**. La curva deja de acelerar y se asienta en una meseta de 48 a 98 impresiones diarias, el mismo rango de la semana previa (64 a 98). La consulta sigue siendo, con mucha distancia, la de mas demanda del catalogo.
+
+**Los 2 clics del 12-01 no se repitieron.** A nivel de `page`, `/insights/link-budget-la-ecuacion/` registra **0 clics / 523 impresiones / posicion 7.6 en los ultimos 7 dias**, y **2 clics / 1,416 impresiones / posicion 7.4 en los 28 dias**: esos 2 clics siguen siendo los del 12-01 y no hay ninguno nuevo. La semana cierra con 523 impresiones en primera pagina y cero clics, tanto a nivel de consulta como a nivel de pagina. Es la **quinta semana consecutiva en primera pagina sin un clic atribuible a la consulta**.
+
+**Guardarrail: sin senal de regresion.** La posicion media de la consulta queda en **7.2 a 7.4**, mejor que la linea base de 7.4 y muy por encima del umbral de 10; las impresiones no caen sino que se mantienen cuadruplicadas contra la linea base. No se cumple ninguna condicion de REVERT.
+
+**Titulo en el SERP: sigue sin ser comprobable con esta corrida.** La API de Search Console no devuelve el titulo ni el fragmento que Google muestra, asi que **no se puede saber por esta via si conserva "Link budget 5G NR: cuando el uplink limita la cobertura" o lo reescribe**; no se supone ni en un sentido ni en otro. Comprobarlo requiere abrir el SERP a mano, como se hizo el 11-27.
+
+**Sin cambio de estado, y sin accion.** Se cumplen las dos lecturas de linea de salida previstas. La ventana de 4 semanas cierra hacia el **2026-12-28** y el pendiente 7 de la gobernanza v1.39 dice expresamente no tocar EXP-021 hasta esa fecha. Lo que la lectura del 12-28 tendra que decidir es si el caso es ITERATE: con 1,330 impresiones en 28 dias, posicion 7.4 sostenida y cero clics de consulta, la hipotesis de que el problema era el fragmento empieza a competir con la de que `link budget` tiene una intencion de herramienta que un articulo no satisface, que es justamente el criterio de ITERATE ya escrito arriba. No se adelanta la decision con esta semana.
+
 ## Decision
 Pendiente.
 

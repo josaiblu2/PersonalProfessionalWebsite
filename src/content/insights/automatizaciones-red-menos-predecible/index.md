@@ -4,6 +4,7 @@ pubDate: 2026-12-07
 description: "Calcula cuántas horas al día una celda está bajo dos lazos de automatización a la vez y por qué eso resta predictibilidad a la red RAN."
 coverImage: "./automatizaciones-red-menos-predecible.jpg"
 imageAlt: "Visualización cinematográfica en azul profundo y verde azulado de una celda RAN rodeada por varios anillos de luz concéntricos que se superponen parcialmente, con el rótulo overlap"
+linkedinUrl: "https://lnkd.in/p/e2_xvYKw"
 ---
 
 Automatizar una red promete el efecto contrario al que a veces produce. La expectativa es que cada función automática absorba una clase de decisión y deje el sistema más estable. Lo que se observa en muchas redes conforme el inventario de lazos crece es distinto: la red sigue cumpliendo sus KPI agregados, pero el comportamiento de una celda concreta en una tarde concreta se vuelve difícil de explicar y más difícil todavía de reproducir.

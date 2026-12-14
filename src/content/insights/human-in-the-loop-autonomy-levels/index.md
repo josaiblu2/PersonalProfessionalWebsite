@@ -4,6 +4,7 @@ pubDate: 2026-12-07
 description: "Profile autonomy levels per function with five separate dimensions and choose where the human sits, using three insertion points and what each one really catches."
 coverImage: "./human-in-the-loop-autonomy-levels.jpg"
 imageAlt: "Cinematic night shot of a modern cellular tower with three sector antenna panels, overlaid with a vertical stack of luminous horizontal bands of unequal length rising beside it, labeled autonomy"
+linkedinUrl: "https://lnkd.in/p/ekWRSf-4"
 ---
 
 Autonomy level frameworks were written as engineering specifications. They describe, step by step, which parts of a control loop a machine performs and which a person still performs. Used that way they are genuinely useful.
