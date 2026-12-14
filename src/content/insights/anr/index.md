@@ -47,4 +47,6 @@ Automation does not eliminate the need for engineering judgment.
 Because in the end, the network does not understand “good” or “bad” neighbors…
 It only understands what we allow it to learn.
 
+ANR is also a good illustration of a wider rule: the layer that can detect a condition is not always the layer holding the information needed to decide what to do about it. Detection belongs at the node; admitting a relation needs distance, grid and tier criteria that only exist above it. More on [where each decision belongs](/insights/net-automation-maturity/).
+
 #5G #RAN #SON #ANR #RANOptimization #ORAN #Telecom #NetworkOptimization #Mobility

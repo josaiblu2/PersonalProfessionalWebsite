@@ -24,4 +24,6 @@ Distributed SON still has its place for fast local decisions. The SMO adds the l
 
 My advice to RAN teams: before deploying one more optimization use case, write down what the loop is allowed to touch and what should stop it. That short list is often the most valuable design document of the project.
 
+Guardrails are one rung of a longer climb, from scripts through policy to loops that verify their own result. The full ladder, and the mistake of jumping to the top of it, are in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 #SON #SMO #ORAN #RAN #rApps #xApps #NetworkAutomation #TelecomInnovation

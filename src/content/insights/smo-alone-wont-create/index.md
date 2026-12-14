@@ -53,4 +53,6 @@ It is created by combining architecture, data, automation, and experience into a
 What's your perspective?
 Is the biggest challenge in autonomous networks the technology itself, or building enough confidence to let automation make operational decisions?
 
+If the SMO is not the answer by itself, the useful question is what else has to be in place and in what order. That sequence is laid out in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 #ORAN #SMO #NetworkAutomation #AIinTelecom #RAN #rApps #ClosedLoopAutomation #TelecomArchitecture #TelecomLeadership #FutureOfRAN

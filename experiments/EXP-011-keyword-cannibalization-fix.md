@@ -79,6 +79,13 @@ Fusionado a `main` via PR #7 (merge commit `6c07776`) junto con EXP-010, confirm
 
 **Linea de contexto (checkpoint semanal del 2026-12-11, 28 dias 11-12 a 12-09).** Par network slicing estable, sin cambio de reparto y sin movimiento llamativo: `network-slicing-automation` sigue por delante en la consulta diferenciadora ("network slicing automation" 20 impr. pos. 50.6 contra 9 impr. pos. 79.2 de `networkslicing`; "end to end network slicing automation" 25 impr. pos. 56.8 contra 14 impr. pos. 82.5), mientras `networkslicing` conserva la demanda comercial que nunca se le disputo ("network slicing market" 70 impr. pos. 76.7, mas tres variantes de mercado con 6 impresiones entre todas). Cero clics en todas las filas del par. EXP-016 cerrado el 2026-11-21: el par RAN no se mide.
 
+**Cambio registrado en la pagina medida (2026-12-08, I-8).** `network-slicing-automation` recibe dos enlaces salientes nuevos. Se registran aqui porque esta pagina es la primaria del par "network slicing" que mide este experimento, y cualquier cambio en ella puede afectar su lectura.
+
+- **2026-12-08, PR #26:** nota al cierre del articulo con enlace a `/insights/ran-automation-conflict-matrix/` (el activo citable). Motivo: hallazgo P-1 de la auditoria -- esta pagina recibe **552 de las 555 impresiones** de "closed loop automation" y hasta esa fecha no enlazaba a ninguna pieza de SON o rApps.
+- **2026-12-08, I-8:** enlace contextual **en el cuerpo** a `/insights/net-automation-maturity/`, la pagina pilar del pilar 1, dentro del parrafo del SMO. Es el enlace direccional secundario -> primario que pedia el prompt I-8 y sigue el mismo patron que valido este experimento.
+
+**Que vigilar.** Ninguno de los dos cambia el `title`, la `description` ni el cuerpo argumental de la pagina, asi que no deberian alterar el reparto del par. Si en los proximos cortes `network-slicing-automation` perdiera posicion en "network slicing automation" frente a `slicinginreallife`, estos enlaces son la primera hipotesis a descartar. Hasta el corte del 2026-12-02 el par estaba estable y consolidado a su favor.
+
 ## Decision
 **Estado al 2026-10-09:** par network slicing -> consolidado a favor de `network-slicing-automation` (hipotesis confirmada en direccion). Par RAN -> no consolidado; `ai-ran-where-adds-value` sigue dominando "ran monitoring" y supera a `data-in-ran` en "ran analytics". Se mantiene KEEP (sin efectos negativos), y si el par RAN no se corrige en la revision de 2026-10-16/10-22, evaluar BL-011 (expandir `data-in-ran`) como siguiente paso.
 

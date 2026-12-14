@@ -112,6 +112,19 @@ Medicion de Salvador y Claude en la sesion del Project: PSI con `no_ga=1`, Light
 
 **Hits de validacion (regla de no contaminar metricas).** 15 analisis de PSI en total: 10 contra el host del Deploy Preview y 5 contra produccion (`/insights`, movil y escritorio), el 2026-12-09 entre 22:12 y 22:27 UTC. Todos con `no_ga=1`, por lo que el sitio no cargo `gtag.js` y no se envio ningun hit a GA4: **no hay nada que descontar**.
 
+### 2026-12-14 -- Quality Gate cerrado sobre PRODUCCION y descarga validada de extremo a extremo
+Comprobado por el agente contra `https://salvadoribarra.tech` el 2026-12-14, con el despliegue del PR #29 (`55d0ce2`) ya asentado y despues del PR #30.
+
+- **Pagina del activo:** `/insights/ran-automation-conflict-matrix/` responde **200**.
+- **Bloque destacado, presente en los dos sitios previstos:** aparece una vez en la homepage y una vez en `/insights/`, con la etiqueta "Reference". No aparece duplicado en la rejilla.
+- **Descarga de extremo a extremo:** el enlace del field kit apunta a `/assets/field-kit/ran-automation-conflict-matrix-field-kit.pdf`, lleva el atributo `download`, y el archivo responde **200 con 90,812 bytes y `content-type: application/pdf`**. Es decir, la ruta completa (boton -> archivo servido) funciona en produccion, no solo en el preview.
+- **Instrumentacion viva:** el manejador del boton envia `field_kit_download` con `event_category: Content_Engagement`, `event_label` tomado de `data-field-kit` y `transport_type: beacon`. El evento esta presente en el HTML servido.
+- **Guardarrail de PSI:** ya superado en la medicion del 2026-12-09 sobre el Deploy Preview #28 (seccion anterior) y confirmado en la lectura de produccion del checkpoint del 2026-12-11, donde el unico criterio que se movio fue el CLS de movil, atribuido al cambio de Lighthouse a 13.7.0 y muy por debajo del umbral.
+
+**Hits de validacion: ninguno.** Todas las comprobaciones de esta entrada se hicieron con peticiones HTTP desde el entorno del agente, que no ejecuta scripts, de modo que `gtag.js` no se cargo y no se envio ningun hit a GA4. **No hay nada que descontar.**
+
+**Con esto queda cerrado el pendiente 1 de la gobernanza v1.39.** El Quality Gate de este experimento deja de estar pendiente; lo que sigue abierto es el `## Result`, que depende de la ventana de medicion de 4 semanas abierta el 2026-12-09.
+
 ## Result
 Pendiente.
 

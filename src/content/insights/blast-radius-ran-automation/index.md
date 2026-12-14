@@ -85,4 +85,6 @@ Four properties make the limit real:
 
 The question in the title has a short answer: as many cells as the budget divided by reach, failure rate and exposure allows, and not one more because fifty looked reasonable.
 
+Blast radius is one of four demands a loop has to answer before it earns write access. The other three, and where this one sits on the way from scripts to governed loops, are in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 If you are setting blast radius limits for a live automation programme and want a second opinion on the inputs, [let's talk](/#contact).

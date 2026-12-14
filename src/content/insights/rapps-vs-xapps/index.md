@@ -24,4 +24,6 @@ The two need each other:
 
 My practical advice is to start from the use case, not from the app type. Define the time scale, the data you need and the parameters you are allowed to change. The right home for the logic usually becomes obvious after that.
 
+Timescale is one axis for deciding where intelligence lives. The other is what information the decision needs, and the two do not always point to the same layer: [where each decision belongs](/insights/net-automation-maturity/).
+
 #ORAN #rApps #xApps #SMO #RAN #AIRAN #NetworkAutomation #TelecomInnovation
