@@ -8,7 +8,7 @@
 # contradictorias. No forzar NINGUNA regla que quite la diagonal final:
 # provoca un loop infinito de redirecciones (ver experiments/EXP-010).
 
-# I-8 (2026-12-15): consolidacion del pilar 1. El contenido de estos dos posts
+# I-8 (2026-12-14): consolidacion del pilar 1. El contenido de estos dos posts
 # se absorbio en la pagina pilar /insights/net-automation-maturity/, asi que sus
 # URLs redirigen a ella de forma permanente. Decision de Salvador del 2026-12-08;
 # origen: accion_final=CONSOLIDAR, destino_final=net-automation-maturity en

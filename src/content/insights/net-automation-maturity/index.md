@@ -1,7 +1,7 @@
 ---
 title: "Closed-Loop Automation in the RAN: From Scripts to Governed Loops"
 pubDate: 2026-03-03
-updatedDate: 2026-12-15
+updatedDate: 2026-12-14
 description: "What a closed loop in the RAN actually is, the four maturity levels from scripts to governed loops, and where each decision belongs: rApp, xApp or the node."
 coverImage: "./ran-closed-loop-governance-map.jpg"
 imageAlt: "Row of cellular towers at night with luminous paths converging above them toward a single lit site, closed-loop automation maturity cover"
