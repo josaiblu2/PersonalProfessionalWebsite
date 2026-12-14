@@ -36,7 +36,7 @@ The practical discipline is to treat the explanation as documentation and the KP
 
 ## Guardrails move outside the function
 
-With a rule-based function, the limits are part of the logic: a maximum step, a minimum interval, a list of allowed objects. The function cannot exceed them because the bound and the behaviour are the same piece of code.
+With a rule-based function, the limits are part of the logic: a maximum step, a minimum interval, a list of allowed objects. The function cannot exceed them because the bound and the behaviour are the same piece of code. That coupling is what makes the earlier rungs of automation feel safe, and it is the first thing to go as a network moves from scripts to governed loops, the progression traced in [Closed-Loop Automation in the RAN: From Scripts to Governed Loops](/insights/net-automation-maturity/).
 
 An agent inverts that. The bound cannot live inside a decision process that composes itself, so it has to live in the environment the agent acts through:
 

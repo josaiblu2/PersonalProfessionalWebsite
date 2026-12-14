@@ -18,7 +18,7 @@ A network KPI is an aggregate outcome. It tells you the state of the cell, not w
 
 Platform health, at the other end, confirms that the software is running. A loop with a broken input feed is running. A loop whose policy was changed by mistake to a threshold it will never cross is running. Neither of them raises an alarm, because nothing failed in the sense the platform understands.
 
-What is missing is a third class of measurement whose subject is the loop.
+What is missing is a third class of measurement whose subject is the loop. That absence is also what separates a network that runs automation from one that governs it, the last step of the progression from scripts to governed loops set out in [Closed-Loop Automation in the RAN: From Scripts to Governed Loops](/insights/net-automation-maturity/).
 
 ## Eight meta-KPIs for the automation layer
 

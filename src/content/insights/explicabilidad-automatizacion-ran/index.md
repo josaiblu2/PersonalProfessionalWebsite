@@ -18,7 +18,7 @@ El primero es que la mayoría de los cambios automatizados en una red no vienen 
 
 El segundo es que la explicación útil no es la del algoritmo, sino la del episodio. Nadie pregunta cómo funciona un MRO en general. Preguntan por qué esa celda, ese martes, a esa hora.
 
-Por eso la explicabilidad se decide en el instante de la escritura. Es una propiedad del registro, y lo que no se capturó mientras ocurría no se recupera reconstruyendo.
+Por eso la explicabilidad se decide en el instante de la escritura. Es una propiedad del registro, y lo que no se capturó mientras ocurría no se recupera reconstruyendo. La exigencia tampoco es la misma en todos los casos: crece con el grado de autonomía del lazo, a lo largo del recorrido de los guiones sueltos a los lazos gobernados que traza [Closed-Loop Automation in the RAN: From Scripts to Governed Loops](/insights/net-automation-maturity/).
 
 ## La ruta de reconstrucción, paso a paso
 
