@@ -112,12 +112,79 @@ el 88% de la visibilidad sumando publicaciones y comentarios.
 3. El enlace destacado apunta a `/insights/data-in-ran/`, una pieza antigua, no al pilar
    vigente (`closed-loop-readiness-scorecard`).
 
-## Medicion de cierre -- pendiente, antes del 2026-12-19
-Repetir exactamente las mismas tres capturas (visitas 90 dias, composicion de los visitantes
-visibles, reparto de origen de visibilidad) y comparar contra este snapshot. Pregunta a
-responder: **el volumen crecio manteniendo la calidad de audiencia?**
+## Medicion de cierre -- CAPTURADA 2026-12-14, 18:50 CDMX
+Las tres capturas repetidas antes del vencimiento de Premium (2026-12-19/20), con el mismo
+metodo y los mismos paneles que la linea base.
 
-Guardar los datos antes del vencimiento: el panel desaparece con la suscripcion.
+### 1. Visitas al perfil (ventana de 90 dias)
+| Metrica | Linea base 2026-11-23 | Cierre 2026-12-14 |
+|---|---|---|
+| Visitas al perfil, 90 dias | 170 | **186** |
+| Variacion que muestra el panel | +208% vs. 7 dias previos | **+45% vs. 7 dias previos** |
+| Serie del grafico | 13 puntos, 2026-08-31 a 2026-11-23, rango 6 a 40 | 13 puntos, **2026-09-22 a 2026-12-15, rango 11 a 35** |
+| Reclutadores en el periodo | 17 (Kueski, PER International, Cognizant) | **17** (Kueski y otras) |
+
+**El volumen crecio 9.4% en tres semanas** y el piso de la serie subio de 6 a 11, es decir el
+trafico de perfil es mas constante. El techo bajo de 40 a 35: el pico de la linea base coincidia
+con el arranque del metodo de dos piezas el 2026-11-23 y no se ha repetido.
+
+### 2. Composicion de audiencia -- los 10 visitantes visibles
+| Cargo del visitante | Grado | En el dominio objetivo |
+|---|---|---|
+| Remote Construction Manager / Implementation Manager | 1er | Adyacente (despliegue) |
+| Consultant at Telcel | oculto, via busqueda | Si |
+| Account manager chez Huawei | 3er | Si |
+| Estudiante de Master en Telecom, redes moviles 4G/5G, RF y antenas | 1er | Si |
+| Technician at Vodafone | oculto, via busqueda | Si |
+| Radio Optimization Engineer 2G/3G/4G NPO Nokia en Huawei Algeria | 2do | Si |
+| Senior IT Recruiter | 2do | No, pero es publico util |
+| Optical Transceiver Specialist, 100G a 1.6T | 2do | **No** |
+| Project Manager at Oesia | oculto, via busqueda | Adyacente |
+| Coordinador de Servicios de Soporte, CCNP/PMP/ITIL | 2do | **No** |
+
+**Calidad de audiencia: 5 de 10 en el nucleo RF/RAN, 7 de 10 contando telecom adyacente, contra
+10 de 10 en la linea base.** Es el hallazgo central de esta medicion y va en contra de lo que
+se esperaba: **el volumen crecio y la pureza de la audiencia bajo.** No se afirma la causa. Dos
+hipotesis compatibles con el reparto del punto 3: el peso creciente de los comentarios y de las
+recomendaciones de red expone el perfil a audiencias mas amplias y menos filtradas que las
+publicaciones propias; y una muestra de 10 visitantes visibles es demasiado pequena para
+distinguir una tendencia de una fluctuacion. **No justifica cambiar nada por si sola.**
+
+### 3. Origen de la visibilidad
+Ventana del panel: **2026-12-01 al 2026-12-07** (la linea base fue 2026-11-10 al 2026-11-16).
+
+| Donde apareció | Linea base | Cierre |
+|---|---|---|
+| Publicaciones | 67.4% | **50.9%** |
+| Comentarios | 20.8% | **27.6%** |
+| Recomendaciones de red | 9.7% | **20.7%** |
+| Busqueda de LinkedIn | 2.2% | **menos de 1%** |
+
+| Metrica | Linea base | Cierre |
+|---|---|---|
+| Apariciones totales | 2,717 (+27%) | **2,429 (+7%)** |
+| Apariciones por busqueda | 59 (0%) | **19 (0%)** |
+
+**Las apariciones totales cayeron 10.6% y las de busqueda cayeron 68%.** La busqueda de LinkedIn
+como via de descubrimiento practicamente desaparecio: de 59 a 19 apariciones y de 2.2% a menos
+del 1% del reparto. Las publicaciones pierden 16.5 puntos de peso y los recuperan los comentarios
+y, sobre todo, las recomendaciones de red, que se duplican. **Leido junto al punto 2, el perfil
+se esta viendo mas por sugerencia algoritmica y menos por contenido propio o por busqueda
+deliberada, que es exactamente el tipo de visibilidad de menor intencion.**
+
+### Limitacion del tier: sin cambio
+"Profile engagement" sigue mostrando clics y tiempo medio de visualizacion bloqueados con
+"Unlock details by upgrading". Impresiones: "500+". La limitacion documentada en la linea base
+se mantiene y nunca se pudo medir.
+
+### Respuesta a la pregunta del experimento
+**El volumen crecio pero NO manteniendo la calidad de audiencia.** Visitas +9.4%, composicion de
+10/10 a 5/10 en el nucleo, apariciones totales -10.6% y busqueda -68%. La respuesta es matizada y
+la muestra de composicion es pequena, asi que se registra como observacion y no como conclusion
+firme.
+
+**Datos guardados antes del vencimiento. El panel desaparece con la suscripcion y estas cifras ya
+no se podran reconstruir.** Capturado por el agente en el navegador integrado, sesion de Salvador.
 
 ## Approval status
 Snapshot solicitado y aprobado explicitamente por Salvador el 2026-11-23

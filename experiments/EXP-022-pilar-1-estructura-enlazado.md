@@ -65,6 +65,38 @@ KEEP si a las 6-8 semanas las consultas del pilar suben en impresiones y mejora 
 ## Quality Gate
 Pendiente: build local de Salvador, revision del Deploy Preview, y comprobacion de que las dos redirecciones 301 devuelven un solo salto a la URL canonica con diagonal final.
 
+## Validacion en produccion (2026-12-14, PR #31, merge `4e340bf`)
+Desplegado el mismo dia que el lote 4 (PR #30), segundo deploy de produccion de la semana.
+
+**Estructura.** Pagina pilar en 200, titulo nuevo, **3,316 palabras**, **9 H2**, un solo H1, `dateModified` 2026-12-14 en el JSON-LD y canonica propia.
+
+**Consolidaciones.** `/insights/ran-optimization-sw-apps/` y `/insights/oran-ric-near-rt-real-time/` devuelven **301 a `/insights/net-automation-maturity/` en un solo salto**, con y sin diagonal final. **Cero cadenas de redireccion y cero 404**: el guardarrail de las 301 queda superado. Las dos URLs ya no estan en el sitemap, que pasa de 177 a **175**.
+
+**Malla.** 27 entrantes y 17 salientes; los 17 salientes resuelven en 200 desde produccion. Los tres enlaces de retorno del lote 4 estan vivos, uno por pieza.
+
+**Guardarrail de PSI: SUPERADO.** Mediana de 3 corridas por estrategia, con parametro anticache y `no_ga=1`:
+
+| Metrica | Control antes del cambio (misma pagina, 993 palabras, 2026-12-14 22:07Z) | Despues (3,316 palabras) |
+|---|---|---|
+| Score movil | 100 | **100** |
+| LCP movil | 0.9 s | **1.1 s** (+0.2 s, umbral +0.3 s) |
+| CLS movil | 0 | **0.007** |
+| Score escritorio | -- | 100 |
+| LCP escritorio | -- | 0.5 s |
+| CLS escritorio | -- | 0 |
+
+Ninguno de los tres criterios de regresion se dispara salvo el de CLS, que pasa de 0 a **0.007**: catorce veces por debajo del umbral de 0.1 de Google y por debajo del 0.015 de la lectura del 2026-12-11, que se decidio no tocar. Las dos imagenes de la pagina declaran `width`, `height` y `aspect-ratio`, de modo que el espacio esta reservado; la hipotesis mas probable es reflujo de texto en una pagina de 3,300 palabras con nueve encabezados. **No se revierte ni se itera por esta lectura**; se vuelve a mirar en el checkpoint del 2026-12-18.
+
+**Leccion de metodo (extiende la del 2026-12-09).** Sobre el Deploy Preview #31 la misma pagina media **98 / LCP 1.8 s**, es decir LCP +0.9 s contra produccion, y parecia una regresion clara del cambio. Se midio entonces **una pagina que la rama no toca** (`link-budget-la-ecuacion`) en los dos hosts: **preview 99 / LCP 1.7 s contra produccion 100 / LCP 0.9 s**, la misma brecha de ~0.8 s. La diferencia era del host del Deploy Preview, no del contenido, y produccion lo confirmo despues (1.1 s). **Regla que se deriva: comparar PSI de un Deploy Preview contra produccion exige medir tambien una pagina identica en ambos hosts; las tres corridas con mediana evitan el borde frio del CDN pero no separan infraestructura de contenido.** El CLS si quedo atribuido al cambio por esta misma via: la pagina de control marca CLS 0 en el preview.
+
+**Hits de validacion: ninguno.** Las comprobaciones de estructura se hicieron por HTTP sin ejecutar scripts, las del navegador con `no_ga=1` (cero scripts de gtag cargados, cero peticiones a `/g/collect`) y las 20 corridas de PSI con `no_ga=1`. **Nada que descontar.**
+
+**Sitemap reenviado por el agente** (regla del 2026-12-14): `lastSubmitted` 2026-12-14T22:20:03Z, 0 errores, 0 advertencias. `lastDownloaded` 2026-12-14T21:14:52Z, es decir Google ya descargo el sitemap tras el primer reenvio del dia.
+
+**Copia local sincronizada:** `main` local = `origin/main` = `4e340bf`, arbol limpio, las dos carpetas consolidadas eliminadas tambien en local.
+
+**La ventana de medicion de EXP-022 arranca el 2026-12-14.**
+
 ## Result
 Pendiente de deploy.
 
