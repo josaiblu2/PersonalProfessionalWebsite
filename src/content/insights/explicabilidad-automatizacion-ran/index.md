@@ -4,6 +4,7 @@ pubDate: 2026-12-14
 description: "Reconstruye un cambio automatizado en la RAN con una ruta de seis pasos, la fuente de datos de cada uno y la retención mínima que exige cada registro."
 coverImage: "./explicabilidad-automatizacion-ran.jpg"
 imageAlt: "Render cinematográfico en azul profundo y verde azulado de una línea de tiempo luminosa horizontal con varios puntos de inflexión conectados hacia atrás por un haz de luz, con el rótulo trace"
+linkedinUrl: "https://lnkd.in/p/gcMsk9xy"
 ---
 
 Hay una pregunta que aparece siempre que una red automatizada tiene un mal día, y que nadie anticipa al diseñar el programa de automatización: ¿por qué la red está así, si nadie la dejó así?

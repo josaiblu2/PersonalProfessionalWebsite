@@ -4,6 +4,7 @@ pubDate: 2026-12-14
 description: "Monitor RAN automation itself with eight meta-KPIs that measure the loops rather than the cells, what each one reveals and the symptom when it degrades."
 coverImage: "./who-monitors-ran-automation.jpg"
 imageAlt: "Cinematic deep blue and teal render of a dark control room wall of glowing panels all facing one unlit panel turned away from the viewer, labeled unwatched"
+linkedinUrl: "https://lnkd.in/p/eiBkEevG"
 ---
 
 A mature operator monitors the network continuously. There are thresholds, alarms, war rooms and people on shift. What almost no operator monitors with the same discipline is the automation layer that now writes to that network every hour.
