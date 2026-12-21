@@ -86,6 +86,9 @@ Fusionado a `main` via PR #7 (merge commit `6c07776`) junto con EXP-010, confirm
 
 **Que vigilar.** Ninguno de los dos cambia el `title`, la `description` ni el cuerpo argumental de la pagina, asi que no deberian alterar el reparto del par. Si en los proximos cortes `network-slicing-automation` perdiera posicion en "network slicing automation" frente a `slicinginreallife`, estos enlaces son la primera hipotesis a descartar. Hasta el corte del 2026-12-02 el par estaba estable y consolidado a su favor.
 
+
+**Contexto del checkpoint semanal (2026-12-18).** Par network slicing, 28 dias 2026-11-19 a 12-16: `network-slicing-automation` sigue consolidado a su favor en "network slicing automation" (14 impr., pos. 44.1) frente a `networkslicing` (9 impr., pos. 79.2), y tambien en "end to end network slicing automation" (19 impr., pos. 52.3 contra 13 impr., pos. 82.8); `networkslicing` solo domina en consultas de mercado ("network slicing market" y variantes, 92 impr. entre todas, posiciones 76 a 97), que no son del par. Sin clics en ninguna. **Estable, sin cambio de estado.** El par RAN no se mide: EXP-016 esta cerrado desde el 2026-11-21.
+
 ## Decision
 **Estado al 2026-10-09:** par network slicing -> consolidado a favor de `network-slicing-automation` (hipotesis confirmada en direccion). Par RAN -> no consolidado; `ai-ran-where-adds-value` sigue dominando "ran monitoring" y supera a `data-in-ran` en "ran analytics". Se mantiene KEEP (sin efectos negativos), y si el par RAN no se corrige en la revision de 2026-10-16/10-22, evaluar BL-011 (expandir `data-in-ran`) como siguiente paso.
 
