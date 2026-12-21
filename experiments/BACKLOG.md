@@ -794,3 +794,39 @@ El cuerpo del activo citable ya acredita la trayectoria con detalle operativo ve
 **Decision pendiente aparte (no se toca aqui).** La regla `prose-strong:text-teal` pinta toda negrita del mismo color que los enlaces en los 169 posts. Resuelto el caso concreto de estos dos posts, queda la pregunta de fondo: si conviene que negrita y enlace compartan color. Es un cambio de plantilla que afecta a todo el catalogo y lo decide Salvador.
 
 **Learning.** El mismo patron que BL-035: ninguno de estos defectos rompe el build, y los tres llevaban meses publicados. Se encontraron **mirando la pagina**, no compilandola.
+## BL-037 -- La fecha legible por maquina sale a medianoche UTC y los consumidores externos la retrasan un dia [PROPUESTO]
+
+**Status:** Propuesto. Hallazgo de la validacion de produccion del PR #32.
+**Registrado:** 2026-12-21, al revisar los tres rastreos del LinkedIn Post Inspector despues del merge.
+
+**Observation.** El JSON-LD de cada post emite `datePublished` y `dateModified` como **medianoche UTC** (`2026-12-14T00:00:00.000Z`). Cualquier consumidor externo que localice esa marca a la zona del lector muestra **el dia anterior** para todo el hemisferio occidental. No es el mismo defecto que BL-035: alli el problema era el formateo de la fecha *visible* en la plantilla, resuelto con `timeZone: 'UTC'`, y sigue funcionando. Este es el dato que leen las maquinas.
+
+**Evidence.** Medido el 2026-12-21 sobre produccion:
+- `who-monitors-ran-automation` y `explicabilidad-automatizacion-ran`: JSON-LD `datePublished: 2026-12-14T00:00:00.000Z`; la pagina muestra correctamente "DECEMBER 14, 2026".
+- LinkedIn Post Inspector, con el rastreo refrescado, muestra en los dos **"Publish date: 12/13/2026, 6:00:00 PM"** -- exactamente medianoche UTC convertida a UTC-6.
+- `article:published_time` y `article:modified_time` estan **ausentes** en la plantilla, de modo que LinkedIn toma la fecha del JSON-LD. Anadir esas etiquetas con la misma marca de medianoche no arreglaria nada.
+
+**Impact.** Medio, y concentrado justo en la audiencia objetivo. El desglose de visitantes del 2026-12-18 situa el nucleo en CDMX (13.3%), Dallas-Fort Worth (11.7%) y Nueva York (5%), todas al oeste de UTC: para ese lector cada pieza aparenta publicarse un dia antes de la fecha que el propio sitio muestra, y la incoherencia es visible en la tarjeta al compartir en LinkedIn, que es el canal principal. Afecta al catalogo entero, no a estos dos posts.
+
+**Fix.** Emitir la marca de tiempo al **mediodia UTC** (`T12:00:00.000Z`) en vez de a medianoche al serializar `datePublished` y `dateModified`. Con eso la fecha lee igual en America y en Europa, porque ninguna zona horaria poblada se aleja doce horas del meridiano. No cambia el `pubDate` de ningun post ni la fecha visible: es una linea en la serializacion de la plantilla.
+
+**Risk.** Bajo. Toca la plantilla compartida por el catalogo, asi que pide revision de Deploy Preview, pero no altera contenido ni URLs. Conviene comprobar despues que el `lastmod` del sitemap no se mueva de dia por el mismo motivo.
+
+**Learning.** La fecha visible y la fecha legible por maquina se arreglan por separado. BL-035 dejo la primera correcta y eso oculto que la segunda seguia mal durante trece dias.
+
+## BL-038 -- El listado /insights/ no tiene H1 [PROPUESTO]
+
+**Status:** Propuesto. Hallazgo de la validacion del Deploy Preview del PR #32.
+**Registrado:** 2026-12-21.
+
+**Observation.** La pagina de listado `/insights/` **no declara ningun H1**: su primer encabezado es el H2 "LATEST THOUGHTS". Las piezas individuales y el homepage si tienen exactamente uno, verificado en el mismo barrido.
+
+**Evidence.** Medido el 2026-12-21 en el Deploy Preview #32 y confirmado en produccion: `document.querySelectorAll('h1').length` devuelve **0** en `/insights/` y **1** en el homepage y en cada post revisado.
+
+**Impact.** Bajo pero desaprovechado. `/insights/` es destino de la malla de enlaces del pilar 1 y la segunda puerta de entrada del sitio despues del homepage; un hub sin H1 renuncia a la senal de encabezado mas barata que hay y deja el tema de la pagina sin declarar.
+
+**Fix.** Convertir "LATEST THOUGHTS" en H1, o anadir un H1 propio con el tema del listado y dejar el H2 como esta. Dos lineas en `insights.astro`. Se decide junto con el texto, porque el H1 deberia nombrar el dominio (automatizacion de RAN, SON, O-RAN) y no solo "Insights".
+
+**Risk.** Bajo. Un archivo, sin efecto sobre URLs ni sobre las piezas. No toca la pagina pilar, asi que no interfiere con EXP-022.
+
+**Nota de alcance.** Preexistente: la rama del PR #32 solo tocaba `MainLayout.astro`, `index.astro` y `.gitattributes`, asi que no lo introdujo ni lo podia corregir.
