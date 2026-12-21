@@ -19,6 +19,10 @@ const {
 	image = "/assets/default-share-image.jpg",
 	imageAlt,
 	type = "website",
+	// Post Inspector de LinkedIn marcaba "no author found" en los posts (2026-11-30).
+	// El autor es siempre Salvador; se deja como prop por si alguna pagina futura
+	// necesitara otro valor.
+	author = "Salvador Ibarra Luna",
 	// BL-004: datos estructurados JSON-LD opcionales (objeto listo para JSON.stringify).
 	// Solo lo pasan las paginas que los necesitan (por ahora, los posts de Insights);
 	// el resto de las paginas no se ve afectado.
@@ -54,6 +58,7 @@ const resolvedImageWithDomain = new URL(image, siteUrl).toString();
 		
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta name="author" content={author} />
 		
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content={type} />
@@ -62,6 +67,7 @@ const resolvedImageWithDomain = new URL(image, siteUrl).toString();
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={resolvedImageWithDomain} />
 		{imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+		{type === "article" && <meta property="article:author" content={author} />}
 		
 		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
