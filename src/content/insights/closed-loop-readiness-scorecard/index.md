@@ -46,4 +46,6 @@ Most of the damage attributed to SON came from loops that were individually corr
 
 The SMO gives O-RAN the same place to govern this above the individual rApps: policies, conflict detection and precedence rules. If your scorecard is weak on 5 and 6, start there before improving any model. [Network Slicing: The Ultimate Test for Closed-Loop Automation](/insights/network-slicing-automation/) shows how fast this gets harder when slices compete for the same resources.
 
+A score answers whether one loop is ready. Where the programme around it sits, and what has to exist before closing loops at all, is a separate question: [closed-loop automation maturity](/insights/net-automation-maturity/).
+
 If you are rating a loop on your own network and want a second opinion, [get in touch](/#contact).

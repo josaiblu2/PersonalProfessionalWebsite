@@ -68,4 +68,6 @@ And that requires networks capable of understanding not only how they perform, b
 
 As networks become increasingly autonomous, what should be the primary optimization target: Network KPIs, Service Quality, Customer Experience, or Business Outcomes?
 
+Expressing intent in terms of experience instead of counters is a level of automation maturity, not a choice of tool. The levels, and what each one requires before it works, are in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 #5G #ORAN #SMO #SON #AIinTelecom #RANOptimization #NetworkAutomation #CustomerExperience #TelecomLeadership #FutureOfRAN #TelecomInnovation

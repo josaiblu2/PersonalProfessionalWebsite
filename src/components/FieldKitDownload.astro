@@ -1,0 +1,86 @@
+---
+// BL-033: boton de descarga del field kit en PDF de un post (activo citable).
+// Se renderiza dos veces en [slug].astro, solo si el post declara fieldKit:
+// - variant "top": linea compacta y discreta, justo antes del contenido.
+// - variant "bottom": tarjeta mas visible al cierre del articulo.
+//
+// Medicion: evento SECUNDARIO field_kit_download, sin prefijo tier1_ a
+// proposito (decision de Salvador) para no contaminar la serie Tier 1.
+// NO se usa data-ga-event: ese mecanismo de GoogleAnalytics.astro enviaria
+// ademas un evento generico de categoria Engagement. El <script> de abajo lo
+// emite Astro una sola vez por pagina aunque el componente aparezca dos veces,
+// y un solo manejador delegado sirve a ambos botones.
+//
+// EXP-018: con ?no_ga=1 gtag() sigue definida pero no envia hits; si gtag no
+// existiera, el enlace funciona igual (el clic nunca se detiene ni se retrasa).
+interface Props {
+  variant: 'top' | 'bottom';
+  href: string;
+  slug: string;
+}
+
+const { variant, href, slug } = Astro.props;
+---
+
+{variant === 'top' ? (
+  <p class="not-prose mb-10 text-sm text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-1">
+    <svg class="w-4 h-4 text-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+    </svg>
+    <span>Printable field kit:</span>
+    <a
+      href={href}
+      download
+      target="_blank"
+      rel="noopener"
+      data-field-kit={slug}
+      class="text-teal font-medium hover:text-white hover:underline transition-colors"
+    >
+      Download the PDF (8 pages)
+    </a>
+  </p>
+) : (
+  <aside
+    aria-labelledby="field-kit-heading"
+    class="not-prose mt-12 p-6 md:p-8 bg-[#020617]/60 border border-teal/20 rounded-xl flex flex-col sm:flex-row sm:items-center gap-5"
+  >
+    <div class="flex-1 space-y-1 text-center sm:text-left">
+      <p id="field-kit-heading" class="text-white font-bold text-lg">Take the field kit with you</p>
+      <p class="text-slate-300 leading-relaxed">
+        The conflict matrix and the 16-point guardrail checklist in an 8-page printable PDF.
+      </p>
+    </div>
+    <a
+      href={href}
+      download
+      target="_blank"
+      rel="noopener"
+      data-field-kit={slug}
+      class="shrink-0 w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center px-6 py-3 bg-teal text-navy font-bold rounded-lg hover:bg-[#2DD4BF] transition-all duration-300"
+    >
+      <svg class="w-5 h-5 mr-2 shrink-0"fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+      </svg>
+      Download PDF
+    </a>
+  </aside>
+)}
+
+<script>
+  document.addEventListener('click', (e) => {
+    try {
+      const target = e.target as Element | null;
+      const link = target && target.closest ? target.closest('[data-field-kit]') : null;
+      if (!link) return;
+      if (typeof (window as any).gtag === 'function') {
+        (window as any).gtag('event', 'field_kit_download', {
+          event_category: 'Content_Engagement',
+          event_label: link.getAttribute('data-field-kit') || '',
+          transport_type: 'beacon',
+        });
+      }
+    } catch (err) {
+      /* la analitica nunca debe romper la descarga */
+    }
+  });
+</script>

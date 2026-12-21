@@ -62,4 +62,6 @@ Tres preguntas que ordenan cualquier conversación con un proveedor o con un equ
 
 Si estás empezando a construir este mapa, en [SON 101](/insights/son-101/) está la base de las funciones clásicas, en [rApps vs xApps](/insights/rapps-vs-xapps/) el reparto de inteligencia entre los dos RIC, y en [SON Is Not Dead](/insights/son-is-not-dead/) el argumento de por qué la coordinación, y no el algoritmo, fue siempre el problema difícil.
 
+Saber qué función vive dónde es el primer paso; el segundo es decidir qué decisiones pertenecen a cada capa, que no siempre coincide con quién detecta el síntoma. Eso se trata en [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
+
 Si estás evaluando una migración de cSON a rApps y quieres una segunda opinión sobre el reparto de funciones, [conversemos](/#contact).

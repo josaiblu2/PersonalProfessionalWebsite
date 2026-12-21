@@ -7,3 +7,18 @@
 # existe el archivo estatico); se eliminan para no dejar senales
 # contradictorias. No forzar NINGUNA regla que quite la diagonal final:
 # provoca un loop infinito de redirecciones (ver experiments/EXP-010).
+
+# I-8 (2026-12-14): consolidacion del pilar 1. El contenido de estos dos posts
+# se absorbio en la pagina pilar /insights/net-automation-maturity/, asi que sus
+# URLs redirigen a ella de forma permanente. Decision de Salvador del 2026-12-08;
+# origen: accion_final=CONSOLIDAR, destino_final=net-automation-maturity en
+# auditoria-estrategica-2026-11/work/posts/posts-por-pilar.csv.
+#
+# IMPORTANTE: estas reglas solo surten efecto porque las carpetas de origen se
+# ELIMINARON del repositorio en el mismo commit. Netlify ignora una regla de
+# redireccion cuando existe el archivo estatico correspondiente (ver la nota de
+# EXP-014 arriba). Si alguna de las dos carpetas vuelve, su regla deja de aplicar.
+#
+# Se conserva la diagonal final, que es la forma canonica del sitio (EXP-014).
+/insights/ran-optimization-sw-apps/     /insights/net-automation-maturity/   301
+/insights/oran-ric-near-rt-real-time/   /insights/net-automation-maturity/   301

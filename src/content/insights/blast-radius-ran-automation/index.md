@@ -4,6 +4,7 @@ pubDate: 2026-11-30
 description: "Set a blast radius budget for RAN automation: the reach rule per change type and a worked calculation of how many cells one closed loop run may touch."
 coverImage: "./blast-radius-ran-automation.jpg"
 imageAlt: "Aerial night view of a hexagonal cell grid with one cell lit bright teal and concentric dimmer rings spreading to the surrounding tiers, bounded by a glowing containment ring, illustrating blast radius in RAN automation"
+linkedinUrl: "https://lnkd.in/p/e2PYmgVg"
 ---
 
 Every automation programme eventually agrees on a number. The loop may touch fifty cells per run, or one cluster, or one market. The number itself is rarely wrong. What is missing is the calculation that produced it, and without that calculation there is no way to say whether the number should move when anything else about the loop changes.
@@ -83,5 +84,7 @@ Four properties make the limit real:
 4. Concurrency is capped as well as volume, because a run of sixteen cells executed at once is not the same risk as sixteen spread across a day.
 
 The question in the title has a short answer: as many cells as the budget divided by reach, failure rate and exposure allows, and not one more because fifty looked reasonable.
+
+Blast radius is one of four demands a loop has to answer before it earns write access. The other three, and where this one sits on the way from scripts to governed loops, are in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
 
 If you are setting blast radius limits for a live automation programme and want a second opinion on the inputs, [let's talk](/#contact).

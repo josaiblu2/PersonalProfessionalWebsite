@@ -21,7 +21,7 @@ It follows the same logic used in autopilot systems, smart thermostats, or indus
 * Act: The system applies changes (parameters, neighbor relations, load balancing actions, healing actions).
 * Verify: It checks if the change improved the situation, and can rollback if the impact is negative.
 
-That’s the core idea: **Measure  Decide  Act  Learn**
+That’s the core idea: **Measure → Decide → Act → Learn**
 So what does SON actually optimize in real networks?
 
 Here are a few practical examples people can understand:
@@ -52,5 +52,7 @@ The best results happen when SON is used with strong governance:
 clear policies, safe guardrails, and continuous verification.
 Because a self-optimizing network is not one that changes constantly.
 It’s one that improves continuously—safely.
+
+Once the basics are clear, the next question is how far an operator has actually moved from scripted changes to loops that verify themselves. There is a four-level model for answering that in [Closed-Loop Automation in the RAN](/insights/net-automation-maturity/).
 
 #SON #SelfOptimizingNetworks #RAN #5G #NetworkAutomation #RANOptimization #Telecom #TelecomStrategy #DigitalTransformation #AIinTelecom

@@ -4,6 +4,7 @@ pubDate: 2026-11-30
 description: "Design conflict arbitration for closed loop RAN automation with precedence rules, O-RAN conflict types and a five pair arbitration matrix."
 coverImage: "./closed-loop-conflict-arbitration.jpg"
 imageAlt: "Two robotic actuator arms converging on a single illuminated parameter dial beneath a raised arbiter module that grants access to one of them, cinematic deep blue and teal telecom scene illustrating conflict arbitration in closed loop automation"
+linkedinUrl: "https://lnkd.in/p/gJbFNhhK"
 ---
 
 Most autonomy material describes a single loop: it observes, decides, acts and verifies. A production network does not run one loop. It runs mobility optimization, load balancing, energy saving, coverage shaping, neighbor management and, increasingly, rApps and agents with objectives of their own. They coexist, and they write to an overlapping set of parameters.
@@ -57,5 +58,7 @@ An rApp or an agent that reasons over an objective does not arrive with a declar
 The workable approach is to invert it. Instead of inspecting every possible action, declare the envelope each agent may act within, and let the arbitration layer own the envelope rather than the action. That is the same discipline described in [what L4 autonomy actually requires](/insights/l4-autonomous-networks/), and it is the reason guardrails belong in the orchestration layer and not inside each function.
 
 Before any of this goes near a live network, the governance questions matter more than the algorithm, and you can score a loop against them with the [closed loop readiness scorecard](/insights/closed-loop-readiness-scorecard/).
+
+Arbitration becomes necessary at a specific point in a programme's evolution, not from day one. Where that point falls is part of [closed-loop automation maturity](/insights/net-automation-maturity/).
 
 If you are designing arbitration for a multi loop environment and want a second pair of eyes on the precedence model, [get in touch](/#contact).

@@ -252,6 +252,20 @@ En conjunto, esto confirma que `public/assets/posts/` es contenido huerfano: no 
 **Status:** En curso (plan acordado con Salvador el 2026-10-25, sin cambios de codigo). Pasos: (1) enlaces desde perfiles propios; (2) republicar en Medium con el sitio como fuente original (canonical); (3) articulos invitados / comentarios en medios del sector (RCR Wireless, TelecomTV, Light Reading); (4) un recurso citable (ej. glosario O-RAN o guia de KPIs RAN). Regla: nada de compra de enlaces ni directorios de baja calidad. Medicion: informe de enlaces de Search Console y trafico de referencia (GA4, ya sin trafico propio desde EXP-018).
 - **Paso 1 completado (2026-10-25/26, por Salvador, guiado por voz):** LinkedIn -> Informacion de contacto con `https://salvadoribarra.tech/` (tipo "Cartera"); Destacados reordenado: 1) enlace al sitio (nuevo), 2) Physics Behind 5G Throughput, 3) RAN Optimization, 4) enlace a `data-in-ran/` (nuevo), 5) SON is not dead, 6) rApps y xApps; se retiro la publicacion del lanzamiento del sitio. GitHub -> perfil con sitio web, nombre "Salvador Ibarra", bio, ubicacion "Mexico City, Mexico", hora local y foto del sitio; correo no publico.
 - **Paso 2 iniciado (2026-10-26):** cuenta de Medium (plan gratuito) con nombre, foto y bio iguales. Importados con la funcion "Import a story" (fuente original = el sitio): `ai-ran-where-adds-value` (temas: Artificial Intelligence, 5G, Telecommunications, Wireless, Networking) y `l4-autonomous-networks`. `data-in-ran` se importa despues de cerrar la ventana de EXP-016 (~2026-11-20). Se recomienda no publicar mas en Medium por ahora y revisar en unas semanas si traen visitas.
+- **Actualizacion 2026-12-14 (revision del canal Medium, con datos): el paso 2 NO esta dando lo que BL-012 buscaba, y se verifico en vez de suponerlo.**
+  - **Rendimiento de por vida (22-oct a 14-dic, 7.5 semanas):** 4 piezas publicadas, **36 presentaciones, 4 vistas, 0 lecturas, 0 seguidores**. En diciembre: 13 presentaciones y 0 vistas. Ultima publicacion 27-nov.
+  - **Trafico de referencia al sitio desde medium.com, GA4 del 22-oct al 14-dic: CERO sesiones.** En la misma ventana si hubo referencias de `linkedin.com` (5), `aocr.org` (9), `facebook.com` (3) y una de `gemini.google.com`.
+  - **Hallazgo decisivo, comprobado en el HTML de una publicacion propia** (`when-parameter-tuning-makes-things-worse-d2832dca1e47`): la **canonica apunta correctamente al sitio**, de modo que Medium cede el posicionamiento y no hay riesgo de contenido duplicado; pero el unico enlace al sitio lleva **`rel="noopener ugc nofollow"`**. **Es nofollow: no transfiere autoridad de dominio.** El objetivo del paso 2 era precisamente autoridad por backlinks, asi que protege contra duplicado pero no cumple su proposito original.
+  - **Matiz de honestidad: el canal nunca se probo bien.** Las 4 piezas se publicaron en el perfil propio, que tiene **0 seguidores**, y Medium reparte audiencia a traves de **publicaciones**, no de perfiles personales. Las 36 presentaciones son consistentes con eso. No se concluye que Medium no sirva, solo que asi no sirve.
+  - **Busqueda de publicaciones del sector (2026-12-14), resultado negativo:** se reviso el directorio de publicaciones de Medium con los terminos "telecommunications", "5G", "network engineering" y "telecom network automation". **No existe una publicacion de telecom o RAN con audiencia real.** Las que salen son dormidas, de un solo autor o de relleno: por ejemplo `medium.com/5g-nr`, topicamente perfecta, tiene **una sola historia** (EventHelix, 28-oct). La unica publicacion viable por audiencia es **Towards AI** (152K seguidores, 5+ editores, boletin de 73K suscriptores, activa).
+  - **Bloqueo decisivo en la unica via viable:** la guia de autores de Towards AI exige **"unpublished drafts" de 850+ palabras**. Es decir, **no acepta contenido ya publicado**, que es exactamente lo que hace la importacion con canonica del paso 2. **La estrategia de republicar en Medium es incompatible con la unica publicacion que tendria audiencia.**
+  - **Conclusion del paso 2 de BL-012: agotado.** Las cuatro piezas no se retiran (la canonica es correcta y no hacen dano), pero **el canal no entrega autoridad de dominio ni trafico y no hay via de mejora dentro de la estrategia de republicacion**. No se republican la pagina pilar ni el activo citable.
+  - **DECIDIDO por Salvador el 2026-12-14: la prueba se hace en enero, con tema de IA, y es la ultima.** Se abandona la via telecom en Medium porque no existe publicacion del sector con audiencia. Se escribe **una pieza original e inedita** para **Towards AI** (152K seguidores, boletin de 73K), por audiencia y no por backlinks, con el angulo de **agentes de IA en la RAN**, que es novedoso en esa publicacion y lo sostiene con su experiencia de campo. Es produccion de contenido nuevo, no distribucion.
+  - **Criterio de evaluacion, fijado por adelantado para que en enero no se discuta:** la prueba se considera **exitosa** si se cumplen las dos condiciones: (1) la pieza es **aceptada y publicada** por Towards AI; y (2) genera **al menos 5 sesiones de referencia a `salvadoribarra.tech` medidas en GA4** en las 4 semanas siguientes a su publicacion, contra la linea base actual de **0 sesiones en 7.5 semanas**. Si la pieza es rechazada, o es aceptada pero no llega a esas 5 sesiones, **se da de baja la rama de Medium como via de autoridad y se cierra BL-012 paso 2 como INCONCLUSIVE o FAILED segun el caso**, sin reintentos.
+  - **Requisitos de la pieza (de la guia de autores de Towards AI):** inedita, 850+ palabras (5 minutos de lectura), imagen propia o de banco con credito al pie, referencias numeradas [1][2] y nada de contenido copiado por encima del 10%. No admite temas de finanzas, bolsa ni cripto.
+  - **Reparto de trabajo acordado:** el borrador lo prepara el agente con la voz de Salvador, el lo revisa, y el envio a la publicacion lo hace el desde su cuenta.
+  - **Postura de fondo de Salvador:** es un experimento y se evalua como tal; si no funciona se aprende y se desiste en vez de seguir invirtiendo tiempo.
+  - **Pendiente obsoleto detectado:** el pendiente 17 de la gobernanza pide importar `data-in-ran` en Medium; ya se publico el 2026-10-22. Retirar del snapshot.
 **Registrado:** 2026-09-23 (Fase 3, auditoria de SEO/adquisicion)
 **Actualizacion 2026-11-14 (auditoria estrategica):** la medicion y el formato de los posts de LinkedIn pasan a BL-021; la cola de Medium (solo posts ya ampliados o que no se van a consolidar) y los articulos invitados quedan en el plan de la auditoria.
 
@@ -463,7 +477,7 @@ Pueden combinarse (p. ej. 1a en escritorio + 2 en casa). Pregunta abierta para l
 
 **Impact:** Bajo-medio en busqueda, medio en credibilidad ante un visitante profesional.
 
-**Recommendation:** Un solo lote de mantenimiento, sin cambiar el sentido de ningun texto ni afirmaciones profesionales. Las comprobaciones (descripcion duplicada, idioma, encabezados mal formados) se pueden automatizar en el Quality Gate. Decision aparte: unificar la cifra de anos de experiencia entre posts.
+**Recommendation:** Un solo lote de mantenimiento, sin cambiar el sentido de ningun texto ni afirmaciones profesionales. Las comprobaciones (descripcion duplicada, idioma, encabezados mal formados) se pueden automatizar en el Quality Gate. Decision aparte: unificar la cifra de anos de experiencia entre posts. **RESUELTA el 2026-12-06: ver BL-030**, que fija el estandar y se lleva el retrofit de los dos posts afectados.
 
 **Priority:** Media.
 
@@ -543,11 +557,11 @@ Pueden combinarse (p. ej. 1a en escritorio + 2 en casa). Pregunta abierta para l
 
 **Observation:** El atributo `lang` del HTML es siempre espanol. Ningun post es traduccion de otro, por lo que `hreflang` no aplica.
 
-**Evidence:** HTML generado; clasificacion de idioma de los 159 posts.
+**Evidence:** HTML generado; clasificacion de idioma de los 159 posts. **Reconfirmado el 2026-12-07** en el Deploy Preview #25: las cuatro piezas nuevas del lote 3, tres de ellas en ingles, salen con `lang="es"`, igual que los posts antiguos. El atributo esta escrito a mano en `src/layouts/MainLayout.astro` (linea 40), asi que entra en el defecto toda pagina nueva sin excepcion.
 
 **Impact:** Medio-bajo.
 
-**Recommendation:** `lang` por post resuelto en la plantilla, sin editar los archivos. Combinar con la correccion de BL-016 en el mismo cambio de render.
+**Recommendation:** `lang` por post resuelto en la plantilla, sin editar los archivos. Combinar con la correccion de BL-016 en el mismo cambio de render. **Y con BL-031**, que es el otro defecto de idioma del mismo render y se arregla en la misma pasada.
 
 **Priority:** Media.
 
@@ -617,3 +631,166 @@ Pueden combinarse (p. ej. 1a en escritorio + 2 en casa). Pregunta abierta para l
 **Risk:** Medio (redirecciones).
 
 **Reusability:** Alta.
+
+
+## BL-030 -- Estandar de la cifra de anos de experiencia [DECIDIDO, retrofit PROPUESTO]
+
+**Status:** El estandar queda **DECIDIDO y vigente** desde el 2026-12-06 para todo contenido nuevo. El retrofit de los dos posts afectados queda propuesto, de baja prioridad.
+**Registrado:** 2026-12-06 (sesion en vivo con Salvador; se desprende de BL-022 y del pendiente 9 de la v1.36)
+
+**Observation:** La afirmacion de anos de experiencia estaba escrita a mano en 11 lugares, con tres formas distintas: "over / more than two decades" en 8 (bloque de autor `PostAuthorBlock.astro`, schema del homepage `index.astro` y 6 posts en ingles), "mas de 25 anos" en 2 posts en espanol (`errores-mas-caros`, `los-3-errores`) y "mas de dos decadas" en 1 (`buen-consultor`).
+
+**Evidence:** Busqueda en `src/` del 2026-12-06. Trayectoria aclarada por Salvador el mismo dia: **telecomunicaciones desde 2000**, y wireless desde esa fecha contando enlaces de microondas punto a punto; **RAN / RF de manera formal desde 2005-2006**. De ahi, dos lecturas validas: ~26 anos en telecomunicaciones y ~20-21 anos en RAN/RF.
+
+**Impact:** Medio en credibilidad. El defecto de los dos posts en espanol no es solo de consistencia: su propio alcance declarado es "optimizacion de redes moviles" y "diseno y optimizacion de redes moviles", es decir RAN/RF, donde la cifra real es ~20-21 anos. **"Mas de 25 anos" sobreafirma dentro de su propio alcance**, y no solo discrepa del resto del sitio.
+
+**Decision (estandar vigente):** Usar **"more than two decades" / "mas de dos decadas"** en todo contenido nuevo, bloque de autor, schema y biografias, incluido el activo citable, que ya la usa y no requiere cambio. Tres razones:
+1. **Es la unica forma verdadera bajo las dos lecturas**, la de telecomunicaciones y la de RAN/RF. Cualquier cifra concreta es exacta solo en una de las dos y sobreafirma en la otra.
+2. **Cero mantenimiento.** Una cifra exacta obliga a actualizarla cada ano en todos los lugares donde aparece; esta no caduca.
+3. **Limita la inferencia de edad** mientras la busqueda de posicion sigue activa, consideracion que Salvador puso explicitamente sobre la mesa. Un ano de inicio o una cifra alta permiten aproximarla.
+El cuerpo del activo citable ya acredita la trayectoria con detalle operativo verificable (la plataforma de 2014 a 2024, cinco vendors), que pesa mas que una cifra en una linea de biografia.
+
+**Recommendation (retrofit, baja prioridad):** Cambiar "mas de 25 anos" por "mas de dos decadas" en `errores-mas-caros` y `los-3-errores`. Dos ediciones de prosa, sin tocar el sentido del texto. Salvador decidio el 2026-12-06 **no corregirlos ahora**: el estandar aplica de hoy en adelante y el retrofit espera a un lote de contenido con holgura. Viaja con BL-022 cuando ese lote se arme.
+
+**Mejora relacionada, aparte del retrofit:** la frase vive escrita a mano en 11 archivos, y por eso se desincronizo. Vale la pena extraer la de los elementos estructurales (`PostAuthorBlock.astro` y el schema de `index.astro`) a una constante unica y referenciarla, para que una decision futura de este tipo se aplique en un solo lugar. La prosa de los posts seguira embebida por naturaleza.
+
+**Priority:** Baja para el retrofit. El estandar ya rige y no requiere deploy.
+
+**Risk:** Bajo (contenido). Ninguna correccion cambia una afirmacion profesional a la baja respecto de la realidad; la acerca a ella.
+
+**Reusability:** Alta. El patron de una sola fuente de verdad para afirmaciones profesionales sirve para cualquier dato repetido en el sitio.
+
+
+## BL-031 -- Los dos enlaces de retorno de un post estan en idiomas distintos [PROPUESTO]
+
+**Status:** Propuesto. Correccion de plantilla, sin tocar el contenido de ningun post.
+**Registrado:** 2026-12-07 (validacion del Deploy Preview #25, lote 3)
+
+**Observation:** Cada post muestra dos enlaces de vuelta al listado y cada uno esta en un idioma fijo y distinto: el de arriba dice "Back to Insights" y el del pie "Volver a Insights". No depende del idioma del post, asi que **siempre uno de los dos esta en el idioma equivocado**: en un post en ingles desentona el del pie, y en uno en espanol el de la cabecera.
+
+**Evidence:** `src/pages/insights/[slug].astro`, lineas 77 y 168, las dos cadenas escritas a mano. Comprobado el 2026-12-07 sobre el Deploy Preview #25 en siete paginas, cuatro nuevas y tres anteriores (`blast-radius-ran-automation`, `rollback-cost-ran-automation`, `closed-loop-readiness-scorecard`): las siete devuelven el mismo par mezclado. Es un defecto preexistente, ya en produccion, no introducido por el lote 3.
+
+**Impact:** Bajo en busqueda, **medio en la percepcion de cuidado editorial** de un visitante profesional, que es justo el lector que el sitio quiere. Un post en ingles que remata con una etiqueta en espanol se lee como descuido, no como bilinguismo.
+
+**Recommendation:** Resolver las dos cadenas desde la misma fuente que decida el idioma del post. Es el mismo dato que necesita BL-026 para el atributo `lang`, y vive en el mismo render, asi que **las dos entradas deben viajar juntas**: una vez que la plantilla sepa el idioma de la pieza, las dos correcciones son de una linea cada una. Hacerlas por separado significa resolver dos veces el mismo problema de fondo.
+
+**Priority:** Baja por si sola; **media si se arrastra con BL-026**, que ya esta en media.
+
+**Risk:** Bajo. Cambio de plantilla sin efecto en URLs, datos estructurados ni contenido.
+
+**Reusability:** Alta. El mecanismo que fije el idioma por pieza sirve para cualquier cadena de interfaz que el sitio tenga que decir en los dos idiomas.
+
+## BL-032 -- Destacar el activo citable en el listado o el homepage [EN CURSO]
+
+**Status:** En curso. Diseno aprobado por Salvador el 2026-12-09 (bloque propio sobre la rejilla, homepage y /insights). Implementado en la rama `feat/bl-032-activo-destacado`, medido como **EXP-023**.
+**Registrado:** 2026-12-07 (decision de visibilidad del activo citable, v1.37 (5))
+
+**Observation:** El activo citable `ran-automation-conflict-matrix` es cualitativamente distinto de un post normal: matriz normativa con referencias verificadas, checklist de 16 puntos y practica de campo atribuida. Salvador lo describe como "remarkable" frente al resto del catalogo y no quiere que se diluya con las publicaciones de las semanas siguientes. **Hoy el sitio no tiene forma de destacarlo.**
+
+**Evidence:** Revision del 2026-12-07. El schema de `insights` en `src/content/config.ts` no declara ningun campo de destacado; `src/components/InsightsFeed.astro` linea 6 ordena unica y estrictamente por `pubDate` descendente y mapea todo el listado sin excepciones. Con una pieza por semana, el activo queda fuera de la primera pantalla en pocas semanas.
+
+**Impact:** Medio. El activo es la pieza que debe recibir y retener la demanda del pilar 1; perder su visibilidad en el listado desperdicia el unico canal que hoy rinde (busqueda organica: 1,632 impresiones contra 1,251 de LinkedIn, y 3 clics contra 0).
+
+**Recommendation:** Campo opcional `featured: z.boolean().optional()` en el schema de `insights`, y en `InsightsFeed.astro` ordenar primero por `featured` y luego por `pubDate` descendente, de modo que el comportamiento actual no cambie para ningun post que no lo declare. Opcionalmente, un bloque en el homepage que lo presente con su descripcion. **Alternativa descartada por ahora:** crear una seccion nueva para una sola pieza, que es prematuro y agrega riesgo (ver BL-034 para cuando haya 2 o 3).
+
+**Priority:** Media. Despues de publicar, no antes.
+
+**Risk:** Bajo. El campo es opcional y el orden degrada al comportamiento actual si nadie lo usa. Cambia una plantilla compartida, asi que entra con validacion de Deploy Preview.
+
+**Reusability:** Alta. Sirve para cualquier activo citable futuro.
+
+## BL-033 -- Version descargable en PDF del activo citable, con evento GA4 [EN CURSO]
+
+**Status:** En curso. Diseno aprobado por Salvador el 2026-12-09. Implementado en la rama `feat/bl-033-field-kit`; se mide como KPI secundario de **EXP-023**, sin ledger propio.
+**Registrado:** 2026-12-07 (formato hibrido aprobado, v1.37 (7))
+
+**Implementacion (2026-12-09):**
+- **Archivo:** `public/assets/field-kit/ran-automation-conflict-matrix-field-kit.pdf` (90 KB), servido en `/assets/field-kit/`. PDF de **8 paginas, tamano Carta**.
+- **Sin verja de correo:** enlace directo con atributo `download`.
+- **Dos puntos de descarga** en el post, solo si su frontmatter declara `fieldKit` (campo opcional nuevo del schema): una linea discreta antes del texto, debajo de la portada, y una tarjeta al cierre, antes del bloque de autor. Componente `FieldKitDownload.astro`.
+- **Evento GA4 secundario `field_kit_download`**, `event_category: Content_Engagement`, `event_label` = slug del post. **Sin prefijo `tier1_`** por decision de Salvador, para no contaminar la serie Tier 1. Un solo manejador para los dos botones; respeta el opt-out de EXP-018 (`?no_ga=1`) y la descarga funciona aunque `gtag` no exista.
+
+**Observation:** Salvador quiere que el activo se perciba como un entregable, "como si fuera un documento, un libro, un ebook", no solo como una pagina mas. La idea original incluia portada, vista propia y descarga a cambio de correo. **La verja se descarto** (ver BL-034 y v1.37 (8)); lo que se conserva es la sensacion de entregable.
+
+**Evidence:** Precedente propio: el CV esta detras de una verja de correo y lleva **0 descargas en 11 semanas**, con ~10 visitantes reales al mes. A esa escala una verja captaria casi cero y, en esta pieza, romperia su razon de ser: que se indexe, se enlace y se cite.
+
+**Impact:** Medio en percepcion de valor y medio en medicion. Da un segundo evento intermedio en una pagina que hoy solo tendria lectura, y refuerza el camino que EXP-019 fase A abrio.
+
+**Recommendation:** Formato hibrido en cuatro partes:
+1. La pagina completa queda **abierta e indexable** en Insights. Nada del contenido se mueve detras de nada.
+2. Dentro de ella, un **PDF descargable con portada y diseno cuidado**, con la matriz de conflictos y el checklist de 16 puntos en formato utilizable durante una revision de diseno.
+3. **Sin pedir correo.** La descarga se mide con un **evento en GA4**, al modo de `cv_modal_open`, con su `event_label` propio. La dimension `event_label` ya quedo registrada y verificada el 12-04, asi que no hay trabajo de instrumentacion pendiente.
+4. El correo se pide **mas adelante**, cuando el trafico justifique una verja, y preferentemente sobre varios activos juntos (BL-034).
+
+**Estandar de calidad (Salvador, 2026-12-07):** **"debe quedar excelso"**. Autorizado traer informacion, ejemplos y skills que hagan falta para lograrlo, con una condicion: que sean **ad hoc a lo ya implementado** y no introduzcan dependencias ajenas al stack (Astro, Netlify, el pipeline de imagenes existente).
+
+**Priority:** Media-alta. Explicitamente **fuera del deploy de publicacion**, pero ya **no por presupuesto**: al desaparecer la restriccion de creditos el 12-07, el PDF va en un **deploy propio y separado**, que es justo lo que mantiene simple y de bajo riesgo el deploy de publicacion. Puede ir en la misma semana.
+
+**Risk:** Bajo-medio. El PDF es un activo estatico; el riesgo real es de peso de pagina y de mantener el PDF sincronizado con la pagina si esta cambia. Conviene generarlo desde la misma fuente.
+
+**Reusability:** Alta. El patron pagina abierta mas PDF medido sirve para todo activo citable posterior.
+
+## BL-034 -- Seccion propia de activos citables y landing tipo ebook [IDEA, prioridad baja]
+
+**Status:** Idea conservada a peticion explicita de Salvador el 2026-12-07, para que no se pierda al retomar el tema en semanas. **No se trabaja ahora.**
+**Registrado:** 2026-12-07 (v1.37 (8))
+
+**Observation:** Con 2 o 3 activos citables publicados, tiene sentido agruparlos en una seccion propia del sitio, al estilo "Frameworks" o "Resources", con una landing que los presente como entregables y ofrezca la descarga a cambio de correo.
+
+**Evidence:** Hoy existe **un solo** activo de este tipo, aun sin publicar. El trafico es de ~10 visitantes reales al mes y la verja del CV lleva 0 descargas en 11 semanas. Una verja a esta escala captaria casi cero, y aplicada al activo romperia la indexacion, el enlazado y el envio de trafico desde LinkedIn, que son su razon de ser.
+
+**Impact:** Alto cuando se cumplan las condiciones; nulo o negativo si se adelanta.
+
+**Recommendation:** Revisar esta entrada cuando se cumplan **las dos condiciones**: (a) existen 2 o 3 activos citables publicados, y (b) el volumen de visitantes calificados justifica una verja, es decir, cuando la restriccion que manda haya dejado de ser adquisicion. Entonces evaluar seccion propia, landing con portadas y captura de correo por descarga. Mientras no se cumplan, cada activo nuevo sigue el patron de BL-033: pagina abierta mas PDF sin verja.
+
+**Priority:** Baja. Entrada de memoria, no de ejecucion.
+
+**Risk:** El riesgo esta en adelantarla, no en posponerla.
+
+**Reusability:** N/A.
+
+
+## BL-035 -- Tablas anchas recortadas en movil y fecha dependiente de la zona del build [RESUELTO 2026-12-08]
+
+**Status:** Resuelto en la rama `fix/tablas-moviles-y-zona-horaria`, desplegado fuera de ciclo el 2026-12-08 por urgencia.
+**Registrado:** 2026-12-08, durante la revision en local de la pagina pilar con el navegador integrado.
+
+**Observation (1), el grave.** El contenedor de `prose` no permitia desplazamiento horizontal, asi que **las tablas mas anchas que la pantalla se recortaban en lugar de poder arrastrarse**. En movil, las columnas de la derecha quedaban inalcanzables. No se nota a simple vista porque la pagina en si no se desborda.
+
+**Evidence.** Medido en el navegador a 375 px de ancho el 2026-12-08:
+- `ran-automation-conflict-matrix`, la matriz de conflictos: tabla de **699 px dentro de un contenedor de 325 px**. Cuatro de sus seis columnas inalcanzables, incluidas referencia 3GPP, clase O-RAN y guardarrail minimo.
+- `net-automation-maturity`, el mapa de preguntas: 411 px en 325 px; la tercera columna, la de los enlaces, cortada.
+- `document.scrollWidth == clientWidth`: la pagina no se desborda, solo recorta el contenido de la tabla.
+
+**Impact.** Alto y urgente. El activo citable estaba en produccion desde ese mismo dia y su post de LinkedIn salia a la manana siguiente; el trafico de LinkedIn es mayoritariamente movil, de modo que el lanzamiento habria mandado a los lectores a una matriz con mas de la mitad de sus columnas inaccesibles. Afecta a **14 posts con tabla**, no solo a estos dos.
+
+**Fix.** Cuatro lineas en el bloque `<style>` que ya existia en la plantilla de posts: `display: block`, `width: max-content`, `max-width: 100%` y `overflow-x: auto` sobre `.prose table`. Verificado en vivo antes de commitear: en movil la matriz pasa a desplazable, 699 px accesibles dentro de 261 px visibles; en escritorio queda igual que antes, 750 px dentro de un contenedor de 846, sin desplazamiento.
+
+**Observation (2), menor.** `pubDate` se formateaba con `toLocaleDateString` **sin** `timeZone`, mientras que `updatedDate`, tres lineas mas abajo en el mismo archivo, si lo pasaba. Como `pubDate` sin hora se interpreta como medianoche UTC, en cualquier build hecho al oeste de UTC la fecha mostrada retrocedia un dia. Produccion no estaba afectada porque Netlify construye en UTC, pero todos los builds locales de Salvador mostraban un dia menos en los 169 posts.
+
+**Fix (2).** Se anade `timeZone: 'UTC'` a las dos llamadas que lo omitian, en `[slug].astro` y en `InsightsFeed.astro`. No es endurecimiento especulativo: alinea `pubDate` con lo que el mismo archivo ya hacia para `updatedDate`.
+
+**Risk.** Bajo, pero toca plantillas compartidas por los 169 posts, asi que entra en su propio PR y con revision de Deploy Preview.
+
+**Learning.** Las dos cosas llevaban tiempo ahi y ninguna aparecio en los builds ni en las revisiones de escritorio. Se encontraron al mirar la pagina en un navegador real con viewport de movil. **Un Quality Gate que solo compila no ve lo que el lector ve.**
+
+## BL-036 -- Separadores de caracteres de dibujo, negritas haciendo de titulo y flechas de Wingdings [RESUELTO 2026-12-08, entra con el deploy del pilar 1]
+
+**Status:** Corregido en la rama `content/i-8-pilar-1`. Viaja con el deploy de la pagina pilar del 2026-12-15. Lo detecto Salvador mirando la pagina en produccion.
+**Registrado:** 2026-12-08.
+
+**Observation (1): lineas de guiones que no son una regla.** Dos posts usaban una fila de cuarenta caracteres `─` (U+2500, dibujo de caja) como separador de seccion, heredada de cuando el texto se escribio para LinkedIn. **Markdown no los interpreta como regla horizontal** -- eso requiere `---` o `***` -- asi que los imprimia como texto. Peor: no habia linea en blanco entre el separador, el titulo en negrita y el parrafo, de modo que markdown fundia los tres en **un solo parrafo**. El lector veia la linea, el titulo y el cuerpo corriendo juntos.
+
+**Observation (2): negritas haciendo de encabezado.** Los mismos posts no tenian ni un `##`: las secciones se marcaban con `**texto en negrita**`. Como la plantilla pinta toda negrita en teal (`prose-strong:text-teal`) y el teal es tambien el color de los enlaces, **esos titulos parecian enlaces y no lo eran**. Ademas no generaban estructura de encabezados para buscadores ni para lectores de pantalla.
+
+**Observation (3): flechas de Wingdings.** Seis caracteres **U+F0E0**, del area de uso privado de Unicode, repartidos en dos posts. Son flechas pegadas desde Word o PowerPoint: no son texto valido y se ven como un hueco o un cuadro segun la fuente. Aparecian justo en dos secuencias que dependen de la flecha para entenderse: `Data → Intent → Action → Verify` y `Measure → Decide → Act → Learn`.
+
+**Evidence.** Barrido de los 169 posts el 2026-12-08: solo **2 posts** con lineas de dibujo (`net-automation-maturity`, 6 lineas, y `ric-smo-explained`, 10) y solo **2 posts** con caracteres de uso privado (`SON-101` y `ric-smo-explained`, 3 cada uno). Se descarto un falso positivo: `human-in-the-loop-autonomy-levels` y `parameter-ownership-automated-ran` usan negrita como entradilla dentro del parrafo, que es un estilo deliberado y se ve bien.
+
+**Fix.** `net-automation-maturity` queda resuelto por la reescritura de I-8, que ya nace con nueve `##` y sin caracteres de dibujo. En `ric-smo-explained`: once negritas convertidas en `##` reales, diez lineas de dibujo eliminadas, **H1 duplicado del cuerpo retirado** (hallazgo S-4, el mismo de I-11b) y una errata corregida en un titulo ("your nework"). En `SON-101` y `ric-smo-explained`, las seis flechas U+F0E0 sustituidas por `→`. Sin cambios de sentido en ningun texto.
+
+**Impact.** Medio en legibilidad y en estructura. `ric-smo-explained` es ademas uno de los once satelites del pilar 1, asi que gana encabezados justo cuando empieza a recibir trafico del pilar.
+
+**Decision pendiente aparte (no se toca aqui).** La regla `prose-strong:text-teal` pinta toda negrita del mismo color que los enlaces en los 169 posts. Resuelto el caso concreto de estos dos posts, queda la pregunta de fondo: si conviene que negrita y enlace compartan color. Es un cambio de plantilla que afecta a todo el catalogo y lo decide Salvador.
+
+**Learning.** El mismo patron que BL-035: ninguno de estos defectos rompe el build, y los tres llevaban meses publicados. Se encontraron **mirando la pagina**, no compilandola.
