@@ -7,9 +7,15 @@ interface Props {
   // bloque destacado es el elemento LCP. En la homepage el bloque queda muy
   // por debajo del pliegue y adelantar su descarga competiria con el hero.
   featuredPriority?: boolean;
+  // BL-038: el listado /insights/ no declaraba ningun H1. El componente lo
+  // comparte con la homepage, que ya tiene el suyo en el hero, asi que el
+  // nivel del encabezado se decide desde fuera: la pagina de listado lo
+  // promueve a H1 y la homepage lo deja en H3. Mismo texto y mismo aspecto.
+  asPageHeading?: boolean;
 }
 
-const { featuredPriority = false } = Astro.props;
+const { featuredPriority = false, asPageHeading = false } = Astro.props;
+const FeedHeading = asPageHeading ? 'h1' : 'h3';
 
 const posts = await getCollection('insights');
 
@@ -31,7 +37,7 @@ const sortedPosts = posts
   <div class="max-w-7xl mx-auto space-y-12">
     <div class="space-y-4">
       <h2 class="text-xs font-mono text-teal tracking-widest uppercase">Latest Thoughts</h2>
-      <h3 class="text-4xl rounded md:text-5xl text-white font-bold">Insights & Publications</h3>
+      <FeedHeading class="text-4xl rounded md:text-5xl text-white font-bold">Insights & Publications</FeedHeading>
     </div>
 
     {featured && (

@@ -89,6 +89,10 @@ Fusionado a `main` via PR #7 (merge commit `6c07776`) junto con EXP-010, confirm
 
 **Contexto del checkpoint semanal (2026-12-18).** Par network slicing, 28 dias 2026-11-19 a 12-16: `network-slicing-automation` sigue consolidado a su favor en "network slicing automation" (14 impr., pos. 44.1) frente a `networkslicing` (9 impr., pos. 79.2), y tambien en "end to end network slicing automation" (19 impr., pos. 52.3 contra 13 impr., pos. 82.8); `networkslicing` solo domina en consultas de mercado ("network slicing market" y variantes, 92 impr. entre todas, posiciones 76 a 97), que no son del par. Sin clics en ninguna. **Estable, sin cambio de estado.** El par RAN no se mide: EXP-016 esta cerrado desde el 2026-11-21.
 
+
+**Contexto del checkpoint semanal (2026-12-25).** Par network slicing, 28 dias 2026-11-27 a 12-24: `network-slicing-automation` sigue consolidado a su favor en "network slicing automation" (11 impr., pos. 45.2) frente a `networkslicing` (5 impr., pos. 79.2), y tambien en "end to end network slicing automation" (12 impr., pos. 53.5 contra 7 impr., pos. 84.0); `networkslicing` solo domina en consultas de mercado ("network slicing market" y variantes, 72 impr. entre todas, posiciones 76 a 97), que no son del par. Sin clics en ninguna. **Estable, sin cambio de estado.** El par RAN no se mide: EXP-016 esta cerrado desde el 2026-11-21.
+
+
 ## Decision
 **Estado al 2026-10-09:** par network slicing -> consolidado a favor de `network-slicing-automation` (hipotesis confirmada en direccion). Par RAN -> no consolidado; `ai-ran-where-adds-value` sigue dominando "ran monitoring" y supera a `data-in-ran` en "ran analytics". Se mantiene KEEP (sin efectos negativos), y si el par RAN no se corrige en la revision de 2026-10-16/10-22, evaluar BL-011 (expandir `data-in-ran`) como siguiente paso.
 
