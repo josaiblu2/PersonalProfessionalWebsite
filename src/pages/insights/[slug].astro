@@ -41,6 +41,13 @@ const siteOrigin = Astro.site || 'https://salvadoribarra.tech';
 // normaliza aparte para construir el @id de la entidad Person sin doble barra.
 const personId = `${siteOrigin.toString().replace(/\/$/, '')}/#salvador`;
 const absoluteImageUrl = ogImage ? new URL(ogImage, siteOrigin).toString() : undefined;
+// BL-037: la marca legible por maquina se emite a MEDIODIA UTC. A medianoche,
+// cualquier consumidor que la localice al oeste de UTC (CDMX, Dallas, Nueva York)
+// muestra el dia anterior. Ninguna zona poblada se aleja doce horas del meridiano,
+// asi que a mediodia la fecha lee igual en America y en Europa. No cambia pubDate
+// ni la fecha visible de la plantilla.
+const isoAtNoonUTC = (d: Date) =>
+  new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12, 0, 0)).toISOString();
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -48,9 +55,9 @@ const structuredData = {
   "headline": post.data.title,
   "description": post.data.description,
   ...(absoluteImageUrl ? { "image": [absoluteImageUrl] } : {}),
-  "datePublished": post.data.pubDate.toISOString(),
+  "datePublished": isoAtNoonUTC(post.data.pubDate),
   // BL-015/EXP-017: dateModified = updatedDate si existe; si no, pubDate.
-  "dateModified": (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  "dateModified": isoAtNoonUTC(post.data.updatedDate ?? post.data.pubDate),
   // I-11a (hallazgo S-2): el autor conserva su nombre, que Google exige en
   // Article, y ademas referencia por @id la entidad Person del homepage,
   // para que los 162 posts refuercen una sola identidad.
